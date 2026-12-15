@@ -89,7 +89,7 @@ The full reference, in 29 languages: https://openlibs.dev/en/lib/image-forge/ ·
 | `@imagemagick/magick-wasm` | `^0.0.35` | Apache-2.0 |
 | `@openlibsdev/font-forge` | `^1.0.0` | MIT |
 | `imagetracerjs` | `^1.2.6` | Unlicense |
-| `jspdf` | `^2.5.2` | MIT |
+| `jspdf` | `^4.2.1` | MIT |
 
 
 Every third-party component and its license: https://openlibs.dev/en/licenses/

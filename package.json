@@ -43,6 +43,6 @@
     "@imagemagick/magick-wasm": "^0.0.35",
     "@openlibsdev/font-forge": "^1.0.0",
     "imagetracerjs": "^1.2.6",
-    "jspdf": "^2.5.2"
+    "jspdf": "^4.2.1"
   }
 }
