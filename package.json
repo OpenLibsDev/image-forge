@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/image-forge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Encode to 100+ formats, decode HEIC, TIFF, PSD and others, generate backgrounds, patterns and gradients, make PDF and SVG. The engine loads on the first call.",
   "type": "module",
   "main": "./src/image-forge.js",

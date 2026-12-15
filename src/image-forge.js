@@ -35,7 +35,7 @@ import { addBackend, textFontData } from "@openlibsdev/font-forge";
    still taken from the same import map, via import.meta.resolve() of the
    key "@imagemagick/magick-wasm/magick.wasm". setUrls() overrides either. */
 /* Name, version and creation date shown by the image-forge page (footer, journal). */
-const APP = { name: "Image-Forge", version: "1.0.0", created: "2026-11-13" };
+const APP = { name: "Image-Forge", version: "1.0.1", created: "2026-11-13" };
 
 let MAGICK_URL = "@imagemagick/magick-wasm";
 let MAGICK_WASM_URL = null;

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 
 - jsPDF updated from 2.5.2 to 4.2.1: the older version and its DOMPurify have known vulnerabilities (npm audit). The browser API is the same, nothing changes in your code.
 
