@@ -1,10 +1,15 @@
-# ImageForge
+# Image forge
 
 **Encode to 100+ formats, decode HEIC, TIFF, PSD and others, generate backgrounds, patterns and gradients, make PDF and SVG. The engine loads on the first call.**
 
-[Live demo](https://openlibs.dev/en/app/image-forge/) · [Documentation](https://openlibs.dev/en/lib/image-forge/) · [npm](https://www.npmjs.com/package/@openlibsdev/image-forge) · [All packages of @openlibsdev](https://www.npmjs.com/org/openlibsdev) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
+[Live app](https://openlibs.dev/en/app/image-forge/) · [Documentation](https://openlibs.dev/en/lib/image-forge/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/image-forge) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
-An ES module without a UI, the engine of the free [Image forge app](https://openlibs.dev/en/app/image-forge/) on OpenLibs. It runs in the browser; files are processed locally and are not uploaded anywhere. The library has no interface texts, so the language of your UI is up to you.
+`@openlibsdev/image-forge` is the code of the free [Image forge](https://openlibs.dev/en/app/image-forge/) app on OpenLibs, in two parts:
+
+- **the library** — `import ImageForge from "@openlibsdev/image-forge"`: an ES module with no interface and no texts, for your own UI;
+- **the app** — `import { init } from "@openlibsdev/image-forge/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
+
+It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
 
 ## Install
 
@@ -12,35 +17,15 @@ An ES module without a UI, the engine of the free [Image forge app](https://open
 npm install @openlibsdev/image-forge
 ```
 
-```js
-import ImageForge from "@openlibsdev/image-forge";
+The app also needs `@openlibsdev/app-kit` and `bootstrap`:
+
+```sh
+npm install @openlibsdev/app-kit bootstrap
 ```
 
-Or straight in a page, without a build step (jsDelivr resolves the dependencies):
+Or install nothing: the import maps below load everything from jsDelivr.
 
-```html
-<script type="module">
-  import ImageForge from "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.0.1/+esm";
-</script>
-```
-
-### Files loaded at run time
-
-The library loads some files only when they are needed (`@imagemagick/magick-wasm/magick.wasm`, `google-fonts/`, `dejavu-fonts/`). It finds them through the page's import map, so add these entries (or point them at your own copies):
-
-```html
-<script type="importmap">
-{
-  "imports": {
-    "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
-    "google-fonts/": "https://fonts.googleapis.com/",
-    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/"
-  }
-}
-</script>
-```
-
-## Usage
+## The library
 
 ```js
 import ImageForge from "@openlibsdev/image-forge";
@@ -51,55 +36,175 @@ const bytes = await ImageForge.encode(canvas.toDataURL(), "webp", { quality: 80 
 console.log(ImageForge.mimeFor("webp"), bytes.length);
 ```
 
-## API
+Without a build step:
 
-- `ImageForge.encode(input, format, opts)` — Converts an image (data URL, Blob, bytes) to a format and returns bytes.
-- `ImageForge.exportFile(input, format, filename, opts)` — Converts and downloads a file.
-- `ImageForge.decodeImage(input)` — Decodes any supported image to a PNG data URL.
-- `ImageForge.toPDF(image, width, height, opts)` — Puts an image on a PDF page.
-- `ImageForge.toSVG(imageData, opts)` — Traces ImageData into SVG.
-- `ImageForge.listExportFormats()` — Formats it can write.
-- `ImageForge.mimeFor(format)` — MIME type of a format.
-- `ImageForge.isNativeOnly(format)` — Whether a format is better made by the browser (SVG, PDF).
-- `ImageForge.ensureMagick()` — Loads the engine in advance.
-- `ImageForge.setUrls(o)` — Sets the addresses of the engine files.
+```html
+<script type="module">
+  import ImageForge from "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/+esm";
+</script>
+```
+
+### Files loaded at run time
+
+Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@imagemagick/magick-wasm/magick.wasm`, `dejavu-fonts/`, `google-fonts/`, `imagetracerjs`, `jspdf`). The library finds them through the page's import map, so add these entries (or point them at your own copies):
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "@imagemagick/magick-wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/index.js",
+    "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
+    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+    "google-fonts/": "https://fonts.googleapis.com/",
+    "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
+    "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm"
+  }
+}
+</script>
+```
+
+### API
+
+- `ImageForge.Background` — Backgrounds as data (transparent, color, gradient, pattern — including ImageMagick's tile patterns and plasma — picture, layers): normalize, paint on a canvas, as SVG and CSS.
+- `ImageForge.IMAGE_ACCEPT` — The accept value for a file input that takes any picture format.
 - `ImageForge.NAMED_COLORS` — The 141 named colors ImageMagick understands, as [name, #rrggbb].
 - `ImageForge.NATIVE_ONLY_FORMATS` — Formats made by the browser instead of ImageMagick (svg, pdf).
+- `ImageForge.decodeImage(input)` — Decodes any supported image to a PNG data URL.
+- `ImageForge.encode(input, format, opts)` — Converts an image (data URL, Blob, bytes) to a format and returns bytes.
 - `ImageForge.engine()` — The loaded magick-wasm module itself, for anything not wrapped by this library.
+- `ImageForge.ensureMagick()` — Loads the engine in advance.
+- `ImageForge.exportFile(input, format, filename, opts)` — Converts and downloads a file.
 - `ImageForge.findNamedColor(text, lang)` — Finds a named color by its name in the given language ("dark blue" → #00008b).
-- `ImageForge.listColorNames()` — Every color name the loaded ImageMagick knows.
-- `ImageForge.listNamedColors(lang)` — Lists the named colors with their names in the given language.
-- `ImageForge.namedColorTexts(lang)` — Labels of the color field in the given language (the texts of the color picker), English for a missing language.
-- `ImageForge.textFontData` — Data for a text and font block: the font list, loading a font style, adding a font file, the block's labels in a language and the default values.
-- `ImageForge.Background` — Backgrounds as data (transparent, color, gradient, pattern — including ImageMagick's tile patterns and plasma — picture, layers): normalize, paint on a canvas, as SVG and CSS.
-- `ImageForge.openImageFile(file)` — Opens a picture file of any format as a data URL (an SVG stays vector).
+- `ImageForge.isNativeOnly(format)` — Whether a format is better made by the browser (SVG, PDF).
 - `ImageForge.isSvg(file)` — Whether a file is an SVG.
-- `ImageForge.IMAGE_ACCEPT` — The accept value for a file input that takes any picture format.
+- `ImageForge.listColorNames()` — Every color name the loaded ImageMagick knows.
+- `ImageForge.listExportFormats()` — Formats it can write.
+- `ImageForge.listNamedColors(lang)` — Lists the named colors with their names in the given language.
+- `ImageForge.mimeFor(format)` — MIME type of a format.
+- `ImageForge.namedColorTexts(lang)` — Labels of the color field in the given language (the texts of the color picker), English for a missing language.
+- `ImageForge.openImageFile(file)` — Opens a picture file of any format as a data URL (an SVG stays vector).
 - `ImageForge.saveFile(data, filename, type)` — Saves a file in the browser (a Blob, bytes, text or a data:/blob: URL) under a name.
-
+- `ImageForge.setUrls(o)` — Sets the addresses of the engine files.
+- `ImageForge.textFontData` — Data for a text and font block: the font list, loading a font style, adding a font file, the block's labels in a language and the default values.
+- `ImageForge.toPDF(image, width, height, opts)` — Puts an image on a PDF page.
+- `ImageForge.toSVG(imageData, opts)` — Traces ImageData into SVG.
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/image-forge/ · TypeScript types: `index.d.ts`.
 
+## The app
+
+The whole app in a page of yours: Bootstrap 5.3 for the look, an import map for the modules, an element where the app goes.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image forge</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@openlibsdev/image-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge.js",
+      "@openlibsdev/image-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge_ui.js",
+      "@openlibsdev/image-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/",
+      "@openlibsdev/font-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge.js",
+      "@openlibsdev/font-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge_ui.js",
+      "@openlibsdev/font-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/",
+      "@openlibsdev/app-kit": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/app-kit/app-kit.js",
+      "@openlibsdev/app-kit/shared/": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/shared/",
+      "@imagemagick/magick-wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/index.js",
+      "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
+      "@popperjs/core": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/+esm",
+      "@simonwep/pickr": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/pickr.min.mjs",
+      "@simonwep/pickr/dist/themes/classic.min.css": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/themes/classic.min.css",
+      "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.esm.min.js",
+      "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+      "google-fonts/": "https://fonts.googleapis.com/",
+      "harfbuzzjs": "https://cdn.jsdelivr.net/npm/harfbuzzjs@1.6.4/dist/index.mjs",
+      "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
+      "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="container py-3">
+    <div data-ol-mount></div>
+  </main>
+  <script type="module">
+    import { init } from "@openlibsdev/image-forge/ui";
+    const app = await init({ lang: "en" });
+  </script>
+</body>
+</html>
+```
+
+`init(options)` builds the app and resolves with it (`App` in `ui.d.ts`):
+
+- `lang` — the language of its texts, one of the 29 below; `"en"` by default;
+- `mount` — where it goes: an element or a CSS selector; by default the element with `data-ol-mount`, else the end of `<body>`;
+- `template` — the address of your own template (see below).
+
+The running app: `app.setLang("de")`, `app.log("ok", "Done")`, `app.project()` (the project as an object), `app.exportProject()`, `app.openProject(data)`, `app.t(key)` …
+
+### Language and theme
+
+The texts come in 29 languages: `ar`, `bo`, `ca`, `cs`, `de`, `en`, `es`, `eu`, `fa`, `fr`, `he`, `hi`, `hr`, `hu`, `id`, `is`, `it`, `ja`, `ko`, `pl`, `pt`, `pt-BR`, `ro`, `ru`, `sq`, `tr`, `uk`, `zh-Hans`, `zh-Hant`. Switch without a reload with `app.setLang(code)` or with the event the OpenLibs apps listen to:
+
+```js
+document.dispatchEvent(new CustomEvent("app:lang", { detail: { code: "de" } }));
+```
+
+The app sets `<html lang dir>`: Arabic, Hebrew and Persian go right to left.
+
+The light or dark look is Bootstrap's `data-bs-theme` on `<html>`. After you switch it, tell the app, so that what it draws itself (canvases, previews) follows:
+
+```js
+document.documentElement.setAttribute("data-bs-theme", "dark");
+document.dispatchEvent(new CustomEvent("app:theme", { detail: { mode: "dark", dark: true } }));
+```
+
+### The template
+
+The app's markup is `src/image-forge_tpl.html`: blocks (`<template data-block="name">`) that go into App-Kit's frame — the title bar, the toolbar, the "Settings" and "Result" cards, the windows. Its texts are keys (`data-i18n="key"`), filled from `src/locales/<lang>.json`.
+
+- **One block of your own**: put `<template data-block="name">…</template>` into your page; the app takes it instead of its own.
+- **A template of your own**: copy `src/image-forge_tpl.html`, change it, and pass its address: `init({ template: "/my/image-forge_tpl.html" })`.
+- **Only some blocks**: a template that builds on this one gives only the blocks it changes: `<template data-extends="@openlibsdev/image-forge/src/image-forge_tpl.html"></template>` and then its blocks (the address is found through the import map).
+
+Keep the `id` and `data-*` attributes the code uses; the classes and the layout are yours. The common styles are `src/shared/layout.css` of App-Kit (linked by the app when the page does not), its own are in `src/image-forge.css`.
+
+### Demo
+
+`demo/index.html` is a page with the app, a light / dark switch and a language menu. Serve the package folder and open it:
+
+```sh
+npx serve .
+# then http://localhost:3000/demo/
+```
+
+It loads the package's own files from `../src/` and the rest from jsDelivr.
 
 ## Dependencies
 
 | Package | Version | License |
 |---|---|---|
+| [@imagemagick/magick-wasm](https://github.com/dlemstra/magick-wasm) | 0.0.35 | Apache-2.0 |
+| [@popperjs/core](https://github.com/floating-ui/floating-ui) | 2.11.8 | MIT |
+| [@simonwep/pickr](https://github.com/simonwep/pickr#readme) | 1.10.2 | MIT |
+| [bootstrap](https://getbootstrap.com/) | 5.3.9 | MIT |
+| [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
+| [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
+| [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
+| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
+| [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
 
-| `@imagemagick/magick-wasm` | `^0.0.35` | Apache-2.0 |
-| `@openlibsdev/font-forge` | `^1.0.0` | MIT |
-| `imagetracerjs` | `^1.2.6` | Unlicense |
-| `jspdf` | `^4.2.1` | MIT |
-
-
-Every third-party component and its license: https://openlibs.dev/en/licenses/
-
-
-## Browser support
-
-Current Chrome, Edge, Firefox and Safari (desktop and mobile). The library is an ES module and needs a browser or a bundler that resolves bare imports.
-
+Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
 
 ## License
 
-MIT © OpenLibsDev. Third-party dependencies keep their own licenses (listed above).
+MIT © 2026 OpenLibs team · [openlibs.dev](https://openlibs.dev)

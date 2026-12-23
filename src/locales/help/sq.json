@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Imazhi burim",
+   "Në kartën 1 zgjidhni nga vjen imazhi: Skedar (çdo format që lexon ImageMagick) ose Sfond (një figurë që e krijoni vetë, shihni më poshtë)."
+  ],
+  [
+   "Sfondi",
+   "Në kartën 1, Sfondi krijon vetë figurën: një ngjyrë, një gradient (linear, radial, konik ose rrjetë), një model ose një figurë, në shtresa — çdo shtresë mund të shfaqet ose fshihet, të ngrihet ose ulet dhe të hiqet, dhe «Shto shtresë» vendos një të re sipër. Caktoni gjerësinë dhe lartësinë në piksel ose zgjidhni një madhësi të gatshme (Full HD, katror, kartë sociale, story, A4). Pas çdo ndryshimi sfondi krijohet sërish menjëherë dhe bëhet burimi për përpunim dhe ruajtje. Përveç motiveve të vizatuara ka motive të ImageMagick dhe plazmë («Variant tjetër» jep një plazmë të re me të njëjtat ngjyra); «I tejdukshëm» e lë sfondin bosh."
+  ],
+  [
+   "Përpunimi",
+   "Në kartën 2 ndryshoni madhësinë e imazhit (butoni me zinxhir ruan përpjesëtimet; pa të, skedari ka pikërisht madhësinë e shkruar dhe imazhi përshtatet, pritet ose shtrihet, sipas zgjedhjes), rrotullojeni, turbullojeni, mprehni dhe ndryshoni ndriçimin, ngopjen dhe nuancën. Parapamja tregon imazhin para dhe pas."
+  ],
+  [
+   "Ruajtja",
+   "Zgjidhni një nga 189 formatet e daljes, cilësinë, numrin e ngjyrave dhe shkallën për SVG (shtigje të vërteta vektoriale) ose llojin e imazhit brenda një PDF, shkruani emrin e skedarit dhe shtypni «Shkarko»."
+  ],
+  [
+   "Ngjyrat",
+   "Çdo fushë ngjyre pranon një ngjyrë nga butoni ose një emër ngjyre të ImageMagick; në listë fillimisht vjen emri në gjuhën tuaj dhe poshtë tij ai anglisht."
+  ],
+  [
+   "Zhbërja, ditari dhe projektet",
+   "Zhbëj dhe Ribëj kthejnë cilësimet; Ditari tregon veprimet dhe gabimet. Eksporti ruan imazhin ose projektin bashkë me imazhin burim, Importi ngarkon një projekt; puna e paruajtur mund të rikthehet në dritaren Import."
+  ]
+ ]
+}

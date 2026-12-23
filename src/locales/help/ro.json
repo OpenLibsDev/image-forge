@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Imaginea sursă",
+   "În cardul 1 alegeți de unde vine imaginea: Fișier (orice format citit de ImageMagick) sau Fundal (o imagine pe care o creați singur, vezi mai jos)."
+  ],
+  [
+   "Fundal",
+   "În cardul 1, Fundal creează imaginea însăși: o culoare, un gradient (liniar, radial, conic sau plasă), un model sau o imagine, pe straturi — fiecare strat poate fi afișat sau ascuns, mutat în sus sau în jos și șters, iar „Adaugă strat” pune unul nou deasupra. Setați lățimea și înălțimea în pixeli sau alegeți o dimensiune gata (Full HD, pătrat, card social, story, A4). După fiecare schimbare fundalul este refăcut imediat și devine sursa pentru prelucrare și salvare. Pe lângă modelele desenate există modelele ImageMagick și plasma („Altă variantă” dă o plasmă nouă în aceleași culori); „Transparent” lasă fundalul gol."
+  ],
+  [
+   "Procesare",
+   "În cardul 2 redimensionați imaginea (butonul cu lanț păstrează proporțiile; fără el, fișierul are exact dimensiunea scrisă, iar imaginea e încadrată, tăiată sau întinsă, după alegere), rotiți-o, estompați-o, clarificați-o și schimbați luminozitatea, saturația și nuanța. Previzualizarea arată imaginea înainte și după."
+  ],
+  [
+   "Salvare",
+   "Alegeți unul dintre cele 189 de formate de ieșire, calitatea, numărul de culori și scara pentru SVG (contururi vectoriale reale) sau tipul de imagine din PDF, introduceți un nume de fișier și apăsați „Descarcă”."
+  ],
+  [
+   "Culori",
+   "Fiecare câmp de culoare acceptă o culoare de la buton sau un nume de culoare ImageMagick; în listă apare întâi numele în limba dvs., iar dedesubt cel englez."
+  ],
+  [
+   "Anulare, jurnal și proiecte",
+   "Anulare și Refacere revin asupra setărilor; Jurnalul arată acțiunile și erorile. Exportul salvează imaginea sau proiectul cu imaginea sursă, Importul încarcă un proiect; munca nesalvată poate fi restaurată în fereastra Import."
+  ]
+ ]
+}

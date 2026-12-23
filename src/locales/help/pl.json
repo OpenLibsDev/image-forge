@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Obraz źródłowy",
+   "W karcie 1 wybierz, skąd pochodzi obraz: Plik (dowolny format odczytywany przez ImageMagick) lub Tło (obraz, który tworzysz sam, zobacz niżej)."
+  ],
+  [
+   "Tło",
+   "W karcie 1 tryb „Tło” tworzy sam obraz: kolor, gradient (liniowy, radialny, stożkowy lub siatkowy), wzór albo obraz, w warstwach — każdą warstwę można pokazać lub ukryć, przesunąć w górę lub w dół i usunąć, a „Dodaj warstwę” kładzie nową na wierzchu. Ustaw szerokość i wysokość w pikselach albo wybierz gotowy rozmiar (Full HD, kwadrat, karta społecznościowa, relacja, A4). Po każdej zmianie tło od razu powstaje na nowo i staje się źródłem do obróbki i zapisu. Oprócz rysowanych wzorów są wzory ImageMagick i plazma („Inny wariant” daje nową plazmę w tych samych kolorach); „Przezroczyste” zostawia tło puste."
+  ],
+  [
+   "Przetwarzanie",
+   "W karcie 2 zmień rozmiar obrazu (przycisk z łańcuchem zachowuje proporcje; bez niego plik ma dokładnie wpisany rozmiar, a obraz jest dopasowany, przycięty lub rozciągnięty — do wyboru), obróć go, rozmyj, wyostrz oraz zmień jasność, nasycenie i odcień. Podgląd pokazuje obraz przed i po."
+  ],
+  [
+   "Zapisywanie",
+   "Wybierz jeden ze 189 formatów wyjściowych, jakość, liczbę kolorów i skalę dla SVG (prawdziwe ścieżki wektorowe) lub typ obrazu w PDF, wpisz nazwę pliku i naciśnij „Pobierz”."
+  ],
+  [
+   "Kolory",
+   "Każde pole koloru przyjmuje kolor z przycisku lub nazwę koloru ImageMagick; na liście najpierw jest nazwa w Twoim języku, a pod nią angielska."
+  ],
+  [
+   "Cofanie, dziennik i projekty",
+   "Cofnij i Ponów wycofują ustawienia; Dziennik pokazuje działania i błędy. Eksport zapisuje obraz lub projekt razem z obrazem źródłowym, Import wczytuje projekt; niezapisaną pracę można przywrócić w oknie Importu."
+  ]
+ ]
+}

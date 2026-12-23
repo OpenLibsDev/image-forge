@@ -1,0 +1,248 @@
+<!--
+  image-forge-blocks.html — the markup of image-forge's shared blocks, read by image-forge_ui.js through the template
+  engine (shared/tpl.js), like every template of the site:
+    <template data-block="image-forge-save">        the "Processing and saving" block (mountSaveBlock) — every app that
+                                                     saves pictures mounts it;
+    <template data-block="image-forge-background">  the "Background" block (mountBackground) — every app that has a background.
+  A change here appears in every app. A page, or an app's template, that brings a block of the same name gets its own
+  markup instead (the interface works with it): the same ids and data-bf keys, any classes or framework.
+  Bootstrap classes only; texts from image-forge's own locales. The image-forge PAGE itself is image-forge.html.
+-->
+<template data-block="image-forge-save">
+<div class="if-save">
+  <div class="mb-3">
+    <div class="form-check form-switch">
+      <input id="ifResizeOn" class="form-check-input" type="checkbox" role="switch">
+      <label class="form-check-label" for="ifResizeOn" data-i18n="resize"></label>
+    </div>
+    <!-- width · "Keep proportions" (pressed: the two numbers follow each other) · height -->
+    <div class="row g-2 mt-1 align-items-center flex-nowrap">
+      <div class="col min-w-0"><label class="visually-hidden" for="ifResizeW" data-i18n="width"></label><input id="ifResizeW" type="number" class="form-control" min="1" max="8000" value="800" data-i18n-title="width" disabled></div>
+      <div class="col-auto">
+        <input id="ifResizeLock" type="checkbox" class="btn-check" autocomplete="off" checked disabled>
+        <label class="btn btn-outline-secondary px-2" for="ifResizeLock" data-i18n-title="keepRatio"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden" data-i18n="keepRatio"></span></label>
+      </div>
+      <div class="col min-w-0"><label class="visually-hidden" for="ifResizeH" data-i18n="height"></label><input id="ifResizeH" type="number" class="form-control" min="1" max="8000" value="600" data-i18n-title="height" disabled></div>
+    </div>
+    <!-- proportions not kept: how the picture takes a size of another shape -->
+    <div id="ifFitWrap" class="mt-2 d-none">
+      <label class="form-label small mb-1" for="ifResizeFit" data-i18n="fit"></label>
+      <select id="ifResizeFit" class="form-select form-select-sm">
+        <option value="contain" data-i18n="fitContain"></option>
+        <option value="cover" data-i18n="fitCover"></option>
+        <option value="fill" data-i18n="fitFill"></option>
+      </select>
+    </div>
+    <div id="ifResizeHint" class="form-text"></div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label d-flex justify-content-between" for="ifRotate">
+      <span data-i18n="rotate"></span><span><output id="ifRotateOut">0</output>°</span>
+    </label>
+    <input id="ifRotate" type="range" class="form-range" min="-180" max="180" step="1" value="0">
+  </div>
+
+  <div class="mb-3">
+    <div class="form-check form-switch">
+      <input id="ifBlurOn" class="form-check-input" type="checkbox" role="switch">
+      <label class="form-check-label" for="ifBlurOn" data-i18n="blur"></label>
+    </div>
+    <div class="row g-2 mt-1">
+      <div class="col-12 col-sm-6"><div class="input-group input-group-sm"><label class="input-group-text" for="ifBlurR" data-i18n="radius"></label><input id="ifBlurR" type="number" class="form-control" min="0" max="50" step="0.5" value="0" disabled></div></div>
+      <div class="col-12 col-sm-6"><div class="input-group input-group-sm"><label class="input-group-text" for="ifBlurS" data-i18n="sigma"></label><input id="ifBlurS" type="number" class="form-control" min="0" max="50" step="0.5" value="3" disabled></div></div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <div class="form-check form-switch">
+      <input id="ifSharpOn" class="form-check-input" type="checkbox" role="switch">
+      <label class="form-check-label" for="ifSharpOn" data-i18n="sharpen"></label>
+    </div>
+    <div class="row g-2 mt-1">
+      <div class="col-12 col-sm-6"><div class="input-group input-group-sm"><label class="input-group-text" for="ifSharpR" data-i18n="radius"></label><input id="ifSharpR" type="number" class="form-control" min="0" max="50" step="0.5" value="0" disabled></div></div>
+      <div class="col-12 col-sm-6"><div class="input-group input-group-sm"><label class="input-group-text" for="ifSharpS" data-i18n="sigma"></label><input id="ifSharpS" type="number" class="form-control" min="0" max="50" step="0.5" value="1" disabled></div></div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <div class="form-check form-switch">
+      <input id="ifModOn" class="form-check-input" type="checkbox" role="switch">
+      <label class="form-check-label" for="ifModOn" data-i18n="modulate"></label>
+    </div>
+    <div class="row g-2 mt-1">
+      <div class="col-12 col-sm-4"><div class="input-group input-group-sm"><label class="input-group-text" for="ifModB" data-i18n="brightness"></label><input id="ifModB" type="number" class="form-control" min="0" max="400" value="100" disabled></div></div>
+      <div class="col-12 col-sm-4"><div class="input-group input-group-sm"><label class="input-group-text" for="ifModS" data-i18n="saturation"></label><input id="ifModS" type="number" class="form-control" min="0" max="400" value="100" disabled></div></div>
+      <div class="col-12 col-sm-4"><div class="input-group input-group-sm"><label class="input-group-text" for="ifModH" data-i18n="hue"></label><input id="ifModH" type="number" class="form-control" min="0" max="200" value="100" disabled></div></div>
+    </div>
+    <div class="form-text" data-i18n="modulateHint"></div>
+  </div>
+
+  <div class="mb-3">
+    <div class="form-label" data-i18n="background"></div>
+    <!-- the shared "Background" block (mountBackground, image-forge_ui.js): what is put under the picture; a format without
+         transparency (JPEG) does not offer "None" -->
+    <div id="ifBgBlock"></div>
+  </div>
+
+  <hr>
+
+  <div class="mb-3">
+    <label class="form-label" for="ifFormat" data-i18n="outFormat"></label>
+    <!-- the formats: {popular} the popular ones, {all} every format this ImageMagick build writes; one format each:
+         {png}, {jpeg}, {webp}, {avif}, {pdf}, {svg_vector}, {svg_raster}… where it is written
+         (<option>{popular}</option><option>{png}</option>: the popular ones and PNG). A format the app hides is in none. -->
+    <select id="ifFormat" class="form-select"><option>{popular}</option><option>{all}</option></select>
+    <div id="ifFormatNote" class="form-text"></div>
+  </div>
+
+  <div id="ifQualityWrap" class="mb-3">
+    <label class="form-label d-flex justify-content-between" for="ifQuality">
+      <span data-i18n="quality"></span><output id="ifQualityOut">90</output>
+    </label>
+    <input id="ifQuality" type="range" class="form-range" min="1" max="100" step="1" value="90">
+  </div>
+
+  <div id="ifSvgOpts" class="row g-2 mb-3 d-none">
+    <div class="col-6">
+      <label class="form-label" for="ifSvgColors" data-i18n="svgColors"></label>
+      <input id="ifSvgColors" type="number" class="form-control" min="2" max="64" value="24">
+    </div>
+    <div class="col-6">
+      <label class="form-label" for="ifSvgScale" data-i18n="svgScale"></label>
+      <input id="ifSvgScale" type="number" class="form-control" min="0.1" max="10" step="0.1" value="1">
+    </div>
+  </div>
+
+  <div id="ifPdfOpts" class="mb-3 d-none">
+    <label class="form-label" for="ifPdfImg" data-i18n="pdfImage"></label>
+    <select id="ifPdfImg" class="form-select">
+      <option value="PNG">PNG</option>
+      <option value="JPEG">JPEG</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="ifName" data-i18n="fileName"></label>
+    <input id="ifName" type="text" class="form-control" value="image">
+  </div>
+
+  <div id="ifSaveError" class="alert alert-danger small py-2 d-none" role="alert"></div>
+  <button id="ifDownload" type="button" class="btn btn-success w-100 d-inline-flex align-items-center justify-content-center gap-2"><span id="ifSaveBusy" class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span><i class="bi bi-download" aria-hidden="true"></i><span data-i18n="download"></span></button>
+</div>
+</template>
+
+<template data-block="image-forge-background">
+<!--
+  The one "Background" block of the site (the background is an ImageForge.Background description). Every app that has
+  a background mounts THIS block with mountBackground() from image-forge_ui.js, so a change here appears everywhere.
+  Bootstrap classes only; texts from image-forge's locales (data-bf keys -> "bf." keys); {p} = a prefix unique to each block.
+-->
+<div class="bf-block">
+  <!-- layers (option layers: true): the list, the first on top; the controls below edit the chosen layer -->
+  <div class="mb-3 d-none" data-bf-layers-wrap>
+    <div class="small mb-1" data-bf="layers"></div>
+    <ul class="list-group mb-2" data-bf-layers></ul>
+    <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" data-bf-layer-add><i class="bi bi-plus-lg" aria-hidden="true"></i><span data-bf="addLayer"></span></button>
+  </div>
+  <div class="mb-3">
+    <div class="btn-group btn-group-sm w-100 flex-wrap" role="group" data-bf-label="title">
+      <input type="radio" class="btn-check" name="{p}type" id="{p}t-transparent" value="transparent" autocomplete="off"><label class="btn btn-outline-secondary" for="{p}t-transparent" data-bf="transparent"></label>
+      <input type="radio" class="btn-check" name="{p}type" id="{p}t-color" value="color" autocomplete="off"><label class="btn btn-outline-secondary" for="{p}t-color" data-bf="color"></label>
+      <input type="radio" class="btn-check" name="{p}type" id="{p}t-gradient" value="gradient" autocomplete="off"><label class="btn btn-outline-secondary" for="{p}t-gradient" data-bf="gradient"></label>
+      <input type="radio" class="btn-check" name="{p}type" id="{p}t-pattern" value="pattern" autocomplete="off"><label class="btn btn-outline-secondary" for="{p}t-pattern" data-bf="pattern"></label>
+      <input type="radio" class="btn-check" name="{p}type" id="{p}t-image" value="image" autocomplete="off"><label class="btn btn-outline-secondary" for="{p}t-image" data-bf="image"></label>
+    </div>
+  </div>
+
+  <div class="mb-3" data-bf-pane="color">
+    <label class="form-label small mb-1" for="{p}color" data-bf="color"></label>
+    <input type="color" class="form-control form-control-color" id="{p}color" data-bf-key="color" value="#ffffff">
+  </div>
+
+  <div class="mb-3" data-bf-pane="gradient">
+    <div class="row g-2 mb-2">
+      <div class="col-12 col-sm-6">
+        <label class="form-label small mb-1" for="{p}kind" data-bf="kind"></label>
+        <select class="form-select form-select-sm" id="{p}kind" data-bf-key="gradient.kind"><option value="linear" data-bf="linear"></option><option value="radial" data-bf="radial"></option><option value="conic" data-bf="conic"></option><option value="mesh" data-bf="mesh"></option></select>
+      </div>
+      <div class="col-12 col-sm-6" data-bf-angle>
+        <label class="form-label small mb-1 d-flex justify-content-between" for="{p}angle"><span data-bf="angle"></span><span><output data-bf-out="gradient.angle">135</output>°</span></label>
+        <input type="range" class="form-range" id="{p}angle" min="0" max="360" step="1" value="135" data-bf-key="gradient.angle">
+      </div>
+    </div>
+    <div class="small mb-1" data-bf="colors"></div>
+    <div class="d-flex flex-column gap-2" data-bf-stops></div>
+    <button type="button" class="btn btn-sm btn-outline-secondary mt-2 d-inline-flex align-items-center gap-1" data-bf-add><i class="bi bi-plus-lg" aria-hidden="true"></i><span data-bf="addColor"></span></button>
+  </div>
+
+  <div class="mb-3" data-bf-pane="pattern">
+    <div class="row g-2">
+      <div class="col-12">
+        <label class="form-label small mb-1" for="{p}pname" data-bf="pattern"></label>
+        <!-- {patterns}: the block's own shapes, ImageMagick's tile patterns and plasma -->
+        <select class="form-select form-select-sm" id="{p}pname" data-bf-key="pattern.name"><option>{patterns}</option></select>
+      </div>
+      <div class="col-12 col-sm-6">
+        <label class="form-label small mb-1" for="{p}pcolor" data-bf="patternColor"></label>
+        <input type="color" class="form-control form-control-color" id="{p}pcolor" data-bf-key="pattern.color" value="#0d6efd">
+      </div>
+      <div class="col-12 col-sm-6">
+        <label class="form-label small mb-1" for="{p}pbg" data-bf="patternBg"></label>
+        <input type="color" class="form-control form-control-color" id="{p}pbg" data-bf-key="pattern.background" value="#ffffff">
+        <div class="form-check form-switch mt-1"><input class="form-check-input" type="checkbox" role="switch" id="{p}pbgclear" data-bf-pbg-clear><label class="form-check-label small" for="{p}pbgclear" data-bf="transparent"></label></div>
+      </div>
+      <div class="col-12 col-sm-6" data-bf-psize-wrap>
+        <label class="form-label small mb-1 d-flex justify-content-between" for="{p}psize"><span data-bf="size"></span><output data-bf-out="pattern.size">24</output></label>
+        <input type="range" class="form-range" id="{p}psize" min="4" max="200" step="1" value="24" data-bf-key="pattern.size">
+      </div>
+      <div class="col-12 col-sm-6" data-bf-pthick-wrap>
+        <label class="form-label small mb-1 d-flex justify-content-between" for="{p}pthick"><span data-bf="thickness"></span><output data-bf-out="pattern.thickness">3</output></label>
+        <input type="range" class="form-range" id="{p}pthick" min="0.5" max="100" step="0.5" value="3" data-bf-key="pattern.thickness">
+      </div>
+      <!-- plasma: another variant of the same colors -->
+      <div class="col-12" data-bf-reseed-wrap>
+        <button type="button" class="btn btn-sm btn-outline-secondary w-100 d-inline-flex align-items-center justify-content-center gap-1" data-bf-reseed><i class="bi bi-shuffle" aria-hidden="true"></i><span data-bf="reseed"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3" data-bf-pane="image">
+    <label class="form-label small mb-1" for="{p}file" data-bf="file"></label>
+    <input type="file" class="form-control form-control-sm mb-2" id="{p}file" data-bf-file accept="image/*,.heic,.heif,.avif,.jxl,.tif,.tiff,.psd,.xcf,.ico,.cur,.bmp,.dds,.exr,.hdr,.tga,.pcx,.ppm,.pgm,.pbm,.pnm,.jp2,.j2k,.dng,.cr2,.cr3,.nef,.arw,.orf,.rw2,.raf,.svg">
+    <label class="form-label small mb-1" for="{p}fit" data-bf="fit"></label>
+    <select class="form-select form-select-sm" id="{p}fit" data-bf-key="image.fit"><option value="cover" data-bf="cover"></option><option value="contain" data-bf="contain"></option><option value="stretch" data-bf="stretch"></option><option value="tile" data-bf="tile"></option></select>
+  </div>
+
+  <div class="mb-3" data-bf-opacity>
+    <label class="form-label small mb-1 d-flex justify-content-between" for="{p}opacity"><span data-bf="opacity"></span><span><output data-bf-out="opacity">100</output>%</span></label>
+    <input type="range" class="form-range" id="{p}opacity" min="0" max="100" step="1" value="100" data-bf-key="opacity">
+  </div>
+
+  <div data-bf-presets-wrap>
+    <div class="small mb-1" data-bf="presets"></div>
+    <div class="d-flex flex-wrap gap-1" data-bf-presets></div>
+  </div>
+
+  <!-- one ready background: the interface copies it per preset and paints it (--bf-swatch); "clear": the transparent one -->
+  <template data-bf-preset-tpl><button type="button" class="btn btn-sm border bf-swatch" data-ol-states="clear: bf-swatch-clear; paint: "></button></template>
+  <template data-bf-layer-tpl>
+    <li class="list-group-item d-flex align-items-center gap-2 py-1">
+      <input type="checkbox" class="form-check-input mt-0 flex-shrink-0" data-bf-layer-on>
+      <button type="button" class="btn btn-link btn-sm p-0 flex-grow-1 text-start text-decoration-none text-body text-truncate" data-bf-layer-pick></button>
+      <div class="btn-group btn-group-sm flex-shrink-0">
+        <button type="button" class="btn btn-outline-secondary" data-bf-layer-up><i class="bi bi-chevron-up" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-outline-secondary" data-bf-layer-down><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-outline-danger" data-bf-layer-del><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </div>
+    </li>
+  </template>
+  <template data-bf-stop-tpl>
+    <div class="d-flex align-items-center gap-2">
+      <input type="color" class="form-control form-control-color" data-bf-stop-color>
+      <input type="range" class="form-range" min="0" max="100" step="1" data-bf-stop-at>
+      <button type="button" class="btn btn-sm btn-outline-danger flex-shrink-0" data-bf-stop-del><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+  </template>
+</div>
+</template>

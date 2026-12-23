@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Imatge d’origen",
+   "A la targeta 1 trieu d'on surt la imatge: Fitxer (qualsevol format que llegeixi ImageMagick) o Fons (una imatge que creeu vosaltres, vegeu més avall)."
+  ],
+  [
+   "Fons",
+   "A la targeta 1, Fons crea la mateixa imatge: un color, un degradat (lineal, radial, cònic o de malla), un patró o una imatge, en capes: cada capa es pot mostrar o amagar, pujar o baixar i eliminar, i «Afegeix una capa» en posa una de nova a sobre. Indiqueu l’amplada i l’alçada en píxels o trieu una mida preparada (Full HD, quadrat, targeta social, història, A4). Després de cada canvi el fons es torna a crear a l’instant i és l’origen per processar i desar. A més dels patrons dibuixats hi ha patrons d'ImageMagick i plasma («Una altra variant» dona un plasma nou amb els mateixos colors); «Transparent» deixa el fons buit."
+  ],
+  [
+   "Processament",
+   "A la targeta 2 canvieu la mida de la imatge (el botó de cadena conserva la proporció; sense ell, el fitxer té exactament la mida escrita i la imatge s’encabeix, es retalla o s’estira, com trieu), gireu-la, desenfoqueu-la, enfoqueu-la i canvieu la brillantor, la saturació i el to. La previsualització mostra la imatge abans i després."
+  ],
+  [
+   "Desar",
+   "Trieu un dels 189 formats de sortida, la qualitat, el nombre de colors i l’escala per a SVG (traçats vectorials reals) o el tipus d’imatge dins d’un PDF, escriviu un nom de fitxer i premeu «Baixa»."
+  ],
+  [
+   "Colors",
+   "Cada camp de color accepta un color des del botó o un nom de color d'ImageMagick; a la llista surt primer el nom en el vostre idioma i a sota l'anglès."
+  ],
+  [
+   "Desfer, diari i projectes",
+   "Desfés i Refés reverteixen els paràmetres; el Diari mostra accions i errors. Exporta desa la imatge o el projecte amb la seva imatge d’origen i Importa carrega un projecte; la feina no desada es pot restaurar des de la finestra Importa."
+  ]
+ ]
+}

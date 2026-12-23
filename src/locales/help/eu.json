@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Jatorrizko irudia",
+   "1. txartelean aukeratu irudia nondik datorren: Fitxategia (ImageMagick-ek irakurtzen duen edozein formatu) edo Atzeko planoa (zuk zeuk sortzen duzun irudia, ikus behean)."
+  ],
+  [
+   "Atzealdea",
+   "1. txartelean, Atzeko planoak irudia bera sortzen du: kolore bat, gradiente bat (lineala, erradiala, konikoa edo sarea), eredu bat edo irudi bat, geruzatan — geruza bakoitza erakutsi edo ezkutatu, gora edo behera mugitu eta kendu daiteke, eta «Gehitu geruza»k berri bat jartzen du gainean. Ezarri zabalera eta altuera pixeletan edo aukeratu tamaina prest bat (Full HD, karratua, sare sozialeko txartela, istorioa, A4). Aldaketa bakoitzaren ondoren atzeko planoa berehala sortzen da berriro eta prozesatzeko eta gordetzeko iturria bihurtzen da. Marraztutako ereduez gain, ImageMagick-en ereduak eta plasma daude («Beste aldaera bat» kolore berdinekin plasma berria ematen du); «Gardena» aukerak atzeko planoa hutsik uzten du."
+  ],
+  [
+   "Prozesatzea",
+   "2. txartelean aldatu irudiaren tamaina (kate-botoiak proportzioak gordetzen ditu; hura gabe, fitxategiak idatzitako tamaina zehatza du, eta irudia sartu, moztu edo luzatu egiten da, aukeratu bezala), biratu, lausotu, fokatu eta aldatu distira, saturazioa eta ñabardura. Aurrebistak irudia aurretik eta ondoren erakusten du."
+  ],
+  [
+   "Gordetzea",
+   "Aukeratu 189 irteerako formatuetako bat, kalitatea, SVGrako kolore kopurua eta eskala (benetako bide bektorialak) edo PDF barruko irudi mota, idatzi fitxategi-izen bat eta sakatu «Deskargatu»."
+  ],
+  [
+   "Koloreak",
+   "Kolore-eremu bakoitzak botoiko kolorea edo ImageMagick kolore-izena onartzen du; zerrendan lehenik zure hizkuntzako izena dago eta azpian ingelesezkoa."
+  ],
+  [
+   "Desegin, egunkaria eta proiektuak",
+   "Desegin eta Berregin aukerek ezarpenak atzera egiten dituzte; Egunkariak ekintzak eta erroreak erakusten ditu. Esportatuk irudia edo proiektua bere jatorrizko irudiarekin gordetzen du eta Inportatuk proiektu bat kargatzen du; gorde gabeko lana Inportatu leihoan berreskura daiteke."
+  ]
+ ]
+}

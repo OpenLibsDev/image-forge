@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Source image",
+   "In card 1 choose where the image comes from: File (any format ImageMagick reads) or Background (a picture you make yourself, see below)."
+  ],
+  [
+   "Background",
+   "In card 1, Background makes the picture itself: a color, a gradient (linear, radial, conic or mesh), a pattern or a picture, in layers — each layer can be shown or hidden, moved up or down and removed, and “Add a layer” puts a new one on top. Set the width and height in pixels or choose a ready size (Full HD, square, social card, story, A4). The background is made again at once after every change and becomes the source for processing and saving. Besides the drawn patterns there are ImageMagick's tile patterns and plasma («Another variant» gives a new plasma in the same colors); «Transparent» leaves the background empty."
+  ],
+  [
+   "Processing",
+   "In card 2 resize the image (the chain button keeps the proportions; without it the file is exactly the size typed, with the picture fitted in, cropped or stretched, as you choose), rotate, blur and sharpen it, and change brightness, saturation and hue. The preview shows the image before and after."
+  ],
+  [
+   "Saving",
+   "Choose one of 189 output formats, the quality, the number of colors and the scale for SVG (real vector paths) or the image type inside a PDF, enter a file name and press “Download”."
+  ],
+  [
+   "Colors",
+   "Every color field takes a color from the button or an ImageMagick color name; in the list the name in your language comes first and the English name is under it."
+  ],
+  [
+   "Undo, journal and projects",
+   "Undo and Redo roll back the settings; the Journal lists actions and errors. Export saves the image or the project with its source image, Import loads a project; unsaved work can be restored from the Import window."
+  ]
+ ]
+}

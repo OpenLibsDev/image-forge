@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Forráskép",
+   "Az 1. kártyán válassza ki, honnan származik a kép: Fájl (bármely formátum, amelyet az ImageMagick olvas) vagy Háttér (saját maga által készített kép, lásd lent)."
+  ],
+  [
+   "Háttér",
+   "Az 1. kártyán a Háttér maga készíti el a képet: egy színt, színátmenetet (lineáris, sugaras, kúpos vagy hálós), mintát vagy képet, rétegekben — minden réteg megjeleníthető vagy elrejthető, feljebb vagy lejjebb vihető és törölhető, a „Réteg hozzáadása” pedig újat tesz legfelülre. Adja meg a szélességet és a magasságot pixelben, vagy válasszon kész méretet (Full HD, négyzet, közösségi kártya, történet, A4). Minden változás után a háttér azonnal újra elkészül, és ez lesz a feldolgozás és a mentés forrása. A rajzolt mintákon kívül vannak ImageMagick-minták és plazma (a „Másik változat” új plazmát ad ugyanazokkal a színekkel); az „Átlátszó” üresen hagyja a hátteret."
+  ],
+  [
+   "Feldolgozás",
+   "A 2. kártyán méretezze át a képet (a lánc gomb megtartja az arányokat; nélküle a fájl pontosan a megadott méretű, a kép pedig választás szerint beillesztve, levágva vagy nyújtva kerül bele), forgassa, mossa el, élesítse, és módosítsa a fényerőt, a telítettséget és az árnyalatot. Az előnézet a képet előtte és utána mutatja."
+  ],
+  [
+   "Mentés",
+   "Válasszon a 189 kimeneti formátum közül, adja meg a minőséget, SVG-nél a színek számát és a léptéket (valódi vektoros útvonalak), PDF-nél a benne lévő kép típusát, írjon be fájlnevet, és nyomja meg a „Letöltés” gombot."
+  ],
+  [
+   "Színek",
+   "Minden színmező elfogad színt a gombról vagy ImageMagick-színnevet; a listában először a saját nyelvű név áll, alatta az angol."
+  ],
+  [
+   "Visszavonás, napló és projektek",
+   "A Visszavonás és az Újra visszaállítja a beállításokat; a Napló a műveleteket és hibákat mutatja. Az Exportálás a képet vagy a projektet menti a forrásképpel együtt, az Importálás projektet tölt be; a nem mentett munka az Importálás ablakban visszaállítható."
+  ]
+ ]
+}

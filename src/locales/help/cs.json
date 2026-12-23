@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Zdrojový obrázek",
+   "V kartě 1 vyberte, odkud obrázek pochází: Soubor (jakýkoli formát, který ImageMagick čte) nebo Pozadí (obrázek, který si vytvoříte sami, viz níže)."
+  ],
+  [
+   "Pozadí",
+   "V kartě 1 režim Pozadí vytvoří samotný obrázek: barvu, přechod (lineární, radiální, kuželový nebo síťový), vzor nebo obrázek, ve vrstvách — každou vrstvu lze zobrazit či skrýt, posunout nahoru či dolů a odstranit a „Přidat vrstvu“ položí novou navrch. Zadejte šířku a výšku v pixelech nebo zvolte hotovou velikost (Full HD, čtverec, karta sociální sítě, příběh, A4). Po každé změně se pozadí hned vytvoří znovu a stane se zdrojem pro úpravy a ukládání. Kromě kreslených vzorů jsou k dispozici vzory ImageMagick a plazma („Jiná varianta“ vytvoří novou plazmu ve stejných barvách); „Průhledné“ ponechá pozadí prázdné."
+  ],
+  [
+   "Zpracování",
+   "V kartě 2 změňte velikost obrázku (tlačítko s řetízkem zachová poměr stran; bez něj má soubor přesně zadanou velikost a obrázek se podle volby vměstná, ořízne nebo roztáhne), otočte jej, rozmažte, doostřete a změňte jas, sytost a odstín. Náhled ukazuje obrázek před a po."
+  ],
+  [
+   "Uložení",
+   "Zvolte jeden ze 189 výstupních formátů, kvalitu, počet barev a měřítko pro SVG (skutečné vektorové cesty) nebo typ obrázku uvnitř PDF, zadejte název souboru a stiskněte „Stáhnout“."
+  ],
+  [
+   "Barvy",
+   "Každé pole barvy přijímá barvu z tlačítka nebo název barvy ImageMagick; v seznamu je nejprve název ve vašem jazyce a pod ním anglický."
+  ],
+  [
+   "Zpět, deník a projekty",
+   "Zpět a Znovu vracejí nastavení; Deník ukazuje akce a chyby. Export uloží obrázek nebo projekt se zdrojovým obrázkem, Import načte projekt; neuloženou práci lze obnovit v okně Importu."
+  ]
+ ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/image-forge",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Encode to 100+ formats, decode HEIC, TIFF, PSD and others, generate backgrounds, patterns and gradients, make PDF and SVG. The engine loads on the first call.",
   "type": "module",
   "main": "./src/image-forge.js",
@@ -10,11 +10,19 @@
     ".": {
       "types": "./index.d.ts",
       "import": "./src/image-forge.js"
-    }
+    },
+    "./ui": {
+      "types": "./ui.d.ts",
+      "import": "./src/image-forge_ui.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "demo",
     "index.d.ts",
+    "ui.d.ts",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -26,12 +34,17 @@
     "openlibs",
     "esm",
     "browser",
+    "bootstrap",
+    "i18n",
     "image",
     "forge"
   ],
   "license": "MIT",
-  "author": "OpenLibsDev",
-  "homepage": "https://openlibs.dev/en/app/image-forge/",
+  "author": {
+    "name": "OpenLibs",
+    "url": "https://openlibs.dev"
+  },
+  "homepage": "https://openlibs.dev/en/lib/image-forge/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OpenLibsDev/image-forge.git"
@@ -41,8 +54,16 @@
   },
   "dependencies": {
     "@imagemagick/magick-wasm": "^0.0.35",
-    "@openlibsdev/font-forge": "^1.0.0",
+    "@openlibsdev/font-forge": "^1.1.0",
     "imagetracerjs": "^1.2.6",
     "jspdf": "^4.2.1"
+  },
+  "peerDependencies": {
+    "@openlibsdev/app-kit": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@openlibsdev/app-kit": {
+      "optional": true
+    }
   }
 }

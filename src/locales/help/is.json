@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Upprunamynd",
+   "Í spjaldi 1 velur þú hvaðan myndin kemur: Skrá (hvaða snið sem ImageMagick les) eða Bakgrunnur (mynd sem þú býrð til sjálf(ur), sjá neðar)."
+  ],
+  [
+   "Bakgrunnur",
+   "Í spjaldi 1 býr Bakgrunnur til sjálfa myndina: lit, litbrigði (línulegt, geislað, keilulaga eða net), mynstur eða mynd, í lögum — hvert lag má sýna eða fela, færa upp eða niður og fjarlægja, og „Bæta við lagi“ setur nýtt efst. Stilltu breidd og hæð í dílum eða veldu tilbúna stærð (Full HD, ferningur, samfélagsmiðlakort, saga, A4). Eftir hverja breytingu er bakgrunnurinn strax gerður aftur og verður uppspretta vinnslu og vistunar. Auk teiknuðu mynstranna eru mynstur ImageMagick og plasma („Annað afbrigði“ gefur nýtt plasma í sömu litum); „Gegnsætt“ skilur bakgrunninn eftir tóman."
+  ],
+  [
+   "Vinnsla",
+   "Á spjaldi 2 breytir þú stærð myndarinnar (keðjuhnappurinn heldur hlutföllunum; án hans verður skráin nákvæmlega sú stærð sem slegin er inn og myndin felld inn, skorin eða teygð, eftir vali), snýrð henni, mýkir, skerpir og breytir birtu, litmettun og litblæ. Forskoðunin sýnir myndina fyrir og eftir."
+  ],
+  [
+   "Vistun",
+   "Veldu eitt af 189 úttakssniðum, gæði, fjölda lita og kvarða fyrir SVG (raunverulegir vigurferlar) eða myndgerð inni í PDF, sláðu inn skráarheiti og ýttu á „Sækja“."
+  ],
+  [
+   "Litir",
+   "Hver litareitur tekur við lit af hnappnum eða litaheiti ImageMagick; í listanum kemur fyrst heitið á þínu máli og enska heitið undir því."
+  ],
+  [
+   "Afturkalla, dagbók og verkefni",
+   "Afturkalla og Endurgera taka stillingar til baka; Dagbókin sýnir aðgerðir og villur. Flytja út vistar myndina eða verkefnið ásamt upprunamyndinni, Flytja inn hleður verkefni; óvistaða vinnu má endurheimta í glugganum Flytja inn."
+  ]
+ ]
+}

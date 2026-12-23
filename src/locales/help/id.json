@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Gambar sumber",
+   "Di kartu 1 pilih dari mana gambar berasal: Berkas (format apa pun yang dibaca ImageMagick) atau Latar (gambar yang Anda buat sendiri, lihat di bawah)."
+  ],
+  [
+   "Latar",
+   "Di kartu 1, mode Latar belakang membuat gambarnya sendiri: warna, gradien (linear, radial, kerucut, atau jaring), pola, atau gambar, dalam lapisan — setiap lapisan dapat ditampilkan atau disembunyikan, dinaikkan atau diturunkan, dan dihapus, dan “Tambah lapisan” menaruh lapisan baru di atas. Atur lebar dan tinggi dalam piksel atau pilih ukuran siap pakai (Full HD, persegi, kartu media sosial, story, A4). Setelah setiap perubahan latar belakang langsung dibuat ulang dan menjadi sumber untuk pemrosesan dan penyimpanan. Selain pola gambar ada pola ImageMagick dan plasma («Varian lain» memberi plasma baru dengan warna yang sama); «Transparan» membiarkan latar kosong."
+  ],
+  [
+   "Pemrosesan",
+   "Di kartu 2 ubah ukuran gambar (tombol rantai mempertahankan proporsi; tanpanya berkas berukuran tepat seperti yang diketik, dan gambar dimuatkan, dipotong, atau diregangkan sesuai pilihan), putar, buramkan, pertajam, serta ubah kecerahan, saturasi dan rona. Pratinjau menampilkan gambar sebelum dan sesudah."
+  ],
+  [
+   "Menyimpan",
+   "Pilih salah satu dari 189 format keluaran, kualitas, jumlah warna dan skala untuk SVG (jalur vektor sungguhan) atau jenis gambar di dalam PDF, ketik nama berkas lalu tekan “Unduh”."
+  ],
+  [
+   "Warna",
+   "Setiap kolom warna menerima warna dari tombol atau nama warna ImageMagick; di daftar, nama dalam bahasa Anda tampil lebih dulu dan nama Inggrisnya di bawahnya."
+  ],
+  [
+   "Urungkan, jurnal dan proyek",
+   "Urungkan dan Ulangi membatalkan pengaturan; Jurnal mencatat tindakan dan galat. Ekspor menyimpan gambar atau proyek beserta gambar sumbernya, Impor memuat proyek; pekerjaan yang belum disimpan dapat dipulihkan dari jendela Impor."
+  ]
+ ]
+}

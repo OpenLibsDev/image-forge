@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Image source",
+   "Dans la carte 1, choisissez d'où vient l'image : Fichier (tout format lu par ImageMagick) ou Fond (une image que vous créez vous-même, voir ci-dessous)."
+  ],
+  [
+   "Fond",
+   "Dans la carte 1, Arrière-plan crée l’image elle-même : une couleur, un dégradé (linéaire, radial, conique ou maillé), un motif ou une image, en calques — chaque calque peut être affiché ou masqué, monté ou descendu et supprimé, et « Ajouter un calque » en place un nouveau au-dessus. Indiquez la largeur et la hauteur en pixels ou choisissez une taille prête (Full HD, carré, carte de réseau social, story, A4). Après chaque modification, l’arrière-plan est refait aussitôt et devient la source du traitement et de l’enregistrement. En plus des motifs dessinés, il y a les motifs d'ImageMagick et le plasma (« Autre variante » donne un nouveau plasma dans les mêmes couleurs) ; « Transparent » laisse le fond vide."
+  ],
+  [
+   "Traitement",
+   "Dans la carte 2, redimensionnez l’image (le bouton chaîne conserve les proportions ; sans lui, le fichier a exactement la taille saisie, l’image étant ajustée, rognée ou étirée, au choix), faites-la pivoter, floutez-la, accentuez-la et changez luminosité, saturation et teinte. L’aperçu montre l’image avant et après."
+  ],
+  [
+   "Enregistrement",
+   "Choisissez l’un des 189 formats de sortie, la qualité, le nombre de couleurs et l’échelle pour le SVG (vrais tracés vectoriels) ou le type d’image dans un PDF, saisissez un nom de fichier et appuyez sur « Télécharger »."
+  ],
+  [
+   "Couleurs",
+   "Chaque champ de couleur accepte une couleur via le bouton ou un nom de couleur ImageMagick ; dans la liste, le nom dans votre langue vient en premier et le nom anglais en dessous."
+  ],
+  [
+   "Annuler, journal et projets",
+   "Annuler et Rétablir reviennent sur les réglages ; le Journal liste les actions et les erreurs. Exporter enregistre l’image ou le projet avec son image source, Importer charge un projet ; le travail non enregistré peut être restauré depuis la fenêtre Importer."
+  ]
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Izvorna slika",
+   "U kartici 1 odaberite odakle dolazi slika: Datoteka (bilo koji format koji ImageMagick čita) ili Pozadina (slika koju sami izradite, vidi niže)."
+  ],
+  [
+   "Pozadina",
+   "U kartici 1 način Pozadina stvara samu sliku: boju, prijelaz (linearni, radijalni, konusni ili mrežni), uzorak ili sliku, u slojevima — svaki se sloj može prikazati ili sakriti, pomaknuti gore ili dolje i ukloniti, a „Dodaj sloj” stavlja novi na vrh. Zadajte širinu i visinu u pikselima ili odaberite gotovu veličinu (Full HD, kvadrat, kartica društvene mreže, priča, A4). Nakon svake promjene pozadina se odmah ponovno izrađuje i postaje izvor za obradu i spremanje. Osim crtanih uzoraka tu su uzorci ImageMagicka i plazma („Druga varijanta” daje novu plazmu u istim bojama); „Prozirno” ostavlja pozadinu praznom."
+  ],
+  [
+   "Obrada",
+   "U kartici 2 promijenite veličinu slike (gumb s lančićem čuva omjer; bez njega datoteka je točno upisane veličine, a slika se po izboru smjesti, obreže ili rastegne), rotirajte je, zamutite, izoštrite te promijenite svjetlinu, zasićenost i nijansu. Pregled prikazuje sliku prije i poslije."
+  ],
+  [
+   "Spremanje",
+   "Odaberite jedan od 189 izlaznih formata, kvalitetu, broj boja i mjerilo za SVG (prave vektorske putanje) ili vrstu slike unutar PDF-a, upišite naziv datoteke i pritisnite „Preuzmi”."
+  ],
+  [
+   "Boje",
+   "Svako polje boje prima boju s gumba ili naziv boje ImageMagicka; na popisu je prvo naziv na vašem jeziku, a ispod njega engleski."
+  ],
+  [
+   "Poništavanje, dnevnik i projekti",
+   "Poništi i Ponovi vraćaju postavke; Dnevnik prikazuje radnje i pogreške. Izvoz sprema sliku ili projekt s izvornom slikom, Uvoz učitava projekt; nespremljeni rad može se vratiti u prozoru Uvoza."
+  ]
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Ausgangsbild",
+   "Wählen Sie in Karte 1, woher das Bild kommt: Datei (jedes Format, das ImageMagick liest) oder Hintergrund (ein Bild, das Sie selbst erstellen, siehe unten)."
+  ],
+  [
+   "Hintergrund",
+   "In Karte 1 erstellt „Hintergrund“ das Bild selbst: eine Farbe, einen Verlauf (linear, radial, konisch oder Netz), ein Muster oder ein Bild, in Ebenen — jede Ebene lässt sich ein- oder ausblenden, nach oben oder unten verschieben und entfernen, und „Ebene hinzufügen“ legt eine neue oben auf. Legen Sie Breite und Höhe in Pixeln fest oder wählen Sie eine fertige Größe (Full HD, Quadrat, Social-Media-Karte, Story, A4). Nach jeder Änderung wird der Hintergrund sofort neu erstellt und ist die Quelle für Bearbeitung und Speichern. Neben den gezeichneten Mustern gibt es die Kachelmuster von ImageMagick und Plasma („Andere Variante“ erzeugt ein neues Plasma in denselben Farben); „Transparent“ lässt den Hintergrund leer."
+  ],
+  [
+   "Bearbeitung",
+   "Ändern Sie in Karte 2 die Bildgröße (der Kettenknopf behält das Seitenverhältnis bei; ohne ihn hat die Datei genau die eingegebene Größe, und das Bild wird nach Wahl eingepasst, beschnitten oder gestreckt), drehen, weichzeichnen und schärfen Sie es und ändern Sie Helligkeit, Sättigung und Farbton. Die Vorschau zeigt das Bild vorher und nachher."
+  ],
+  [
+   "Speichern",
+   "Wählen Sie eines von 189 Ausgabeformaten, die Qualität, die Zahl der Farben und den Maßstab für SVG (echte Vektorpfade) oder den Bildtyp in einer PDF, geben Sie einen Dateinamen ein und drücken Sie „Herunterladen“."
+  ],
+  [
+   "Farben",
+   "Jedes Farbfeld nimmt eine Farbe über die Schaltfläche oder einen ImageMagick-Farbnamen an; in der Liste steht zuerst der Name in Ihrer Sprache, darunter der englische."
+  ],
+  [
+   "Rückgängig, Journal und Projekte",
+   "Rückgängig und Wiederholen nehmen Einstellungen zurück; das Journal listet Aktionen und Fehler. Export speichert das Bild oder das Projekt mit seinem Ausgangsbild, Import lädt ein Projekt; nicht gespeicherte Arbeit lässt sich im Import-Fenster wiederherstellen."
+  ]
+ ]
+}

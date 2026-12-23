@@ -35,7 +35,7 @@ import { addBackend, textFontData } from "@openlibsdev/font-forge";
    still taken from the same import map, via import.meta.resolve() of the
    key "@imagemagick/magick-wasm/magick.wasm". setUrls() overrides either. */
 /* Name, version and creation date shown by the image-forge page (footer, journal). */
-const APP = { name: "Image-Forge", version: "1.0.1", created: "2026-11-13" };
+const APP = { name: "Image-Forge", version: "1.1.0", created: "2026-11-13" };
 
 let MAGICK_URL = "@imagemagick/magick-wasm";
 let MAGICK_WASM_URL = null;
@@ -114,7 +114,8 @@ function ensureJsPDF() {
 /* The one PDF helper every consumer actually needs: take a raster image
    (a data URL/blob URL string, or a <canvas>) and wrap it in a PDF page
    sized to exactly its own pixel dimensions - landscape if wider than
-   tall, portrait otherwise. Returns the jsPDF document itself, not a file
+   tall, portrait otherwise. width x height are CSS pixels: the page is
+   that size at 96 px per inch (1 px = 0.75 pt), as a browser prints it. Returns the jsPDF document itself, not a file
    or blob, since callers want different things from it (chart-maker and
    Logo Maker call .save(name)/.output('blob'); Image-Converter wants a
    smaller file, so it can ask for JPEG + a quality instead of the PNG
@@ -137,8 +138,10 @@ async function toPDF(image, width, height, opts) {
     }
     const dataUrl = (typeof src === "string") ? src
         : (format === "JPEG" ? src.toDataURL("image/jpeg", opts.quality) : src.toDataURL("image/png"));
-    const pdf = new JsPDF({ orientation: width >= height ? "landscape" : "portrait", unit: "px", format: [width, height], compress: true });
-    pdf.addImage(dataUrl, format, 0, 0, width, height);
+    // in points: jsPDF's own "px" unit is 96/72 pt, not the 72/96 pt of a CSS pixel (the page came out 1.78 times too large)
+    const pw = width * 0.75, ph = height * 0.75;
+    const pdf = new JsPDF({ orientation: pw >= ph ? "landscape" : "portrait", unit: "pt", format: [pw, ph], compress: true });
+    pdf.addImage(dataUrl, format, 0, 0, pw, ph);
     return pdf;
 }
 
@@ -191,14 +194,30 @@ function engine() { return ensureMagick(); }
    writable: a consumer that wants real vector SVG or a real multi-page PDF
    should use its own native path for those (see isNativeOnly below), not
    this module's raster encoder — but the names still belong on a menu of
-   "formats you can export to". */
+   "formats you can export to".
+   Left out: the few the engine names but cannot write as a file of their own
+   in a browser (NO_FILE_FORMATS below), so every format on the list gives a
+   real file of that format. */
 let _formatListCache = null;
+/* Formats the engine lists as writable that give no picture file of their own in a browser (each one tried):
+     apng flv m2v m4v mkv mov mp4 mpeg mpg webm wmv - written through ffmpeg, which a browser does not have
+     c k m y - one plate of a CMYK picture; clip mask matte thumbnail histogram - a part of the picture only
+     info json yaml - text about the picture, without the picture; html htm shtml - an image map pointing at other files
+     data inline - a data: URL, not a file; mpc - two files (the pixels are in a second one)
+     msl mvg - not allowed in this build; pocketmod vid ashlar - need fonts this build lacks
+     jpt jpm - JPEG 2000 variants it cannot write; null bayer bayera strimg - give no picture
+   Their names are still accepted by encode(): it gives what the engine gives (an error, or that output). */
+const NO_FILE_FORMATS = ["apng", "flv", "m2v", "m4v", "mkv", "mov", "mp4", "mpeg", "mpg", "webm", "wmv",
+    "c", "k", "m", "y", "clip", "mask", "matte", "thumbnail", "histogram", "info", "json", "yaml", "html", "htm", "shtml",
+    "data", "inline", "mpc", "msl", "mvg", "pocketmod", "vid", "ashlar", "jpt", "jpm", "null", "bayer", "bayera", "strimg"];
 async function listExportFormats() {
     if (_formatListCache) return _formatListCache.slice();
     const mod = await ensureMagick();
     const infos = mod.MagickFormatInfo.all;
     const writable = {};
     infos.forEach(function (i) { if (i.format && i.supportsWriting) writable[i.format.toLowerCase()] = true; });
+    NO_FILE_FORMATS.forEach(function (f) { delete writable[f]; });
+    if (typeof CompressionStream !== "function") delete writable.svgz;   // encode() compresses it with the browser's gzip
     const list = Object.keys(writable).sort();
     ["svg", "pdf"].forEach(function (f) {
         const idx = list.indexOf(f);
@@ -280,13 +299,46 @@ function applyEffects(image, mod, effects) {
     });
 }
 
+/* opts.resize of encode(): { width, height, fit, background } (see encode below). */
+/* formats without transparency (the same list as the save block's NO_ALPHA): what is see-through in the picture
+   goes on white (or resize.background), never on black */
+const NO_ALPHA_FORMATS = [
+    "JPEG", "JPG", "JFIF", "JPE", "PJPEG", "JPS", "PPM", "PGM", "PBM", "PNM", "PFM", "PHM", "PGX", "EPS", "EPDF",
+    "EPS2", "EPS3", "EPSF", "EPSI", "EPI", "EPT", "EPT2", "EPT3", "PS", "PS2", "PS3", "PCL", "BMP2", "BMP3", "ART",
+    "CAL", "CALS", "CIN", "FITS", "FTS", "HDR", "HRZ", "IPL", "MAT", "MTV", "PCD", "PCDS", "PCT", "PICT", "PDB",
+    "VICAR", "WPG", "SIX", "SIXEL", "FAX", "G3", "G4", "GROUP4", "MONO", "OTB", "WBMP", "XBM", "BRF", "ISOBRL",
+    "ISOBRL6", "UBRL", "UBRL6", "CIP", "RGB", "BGR", "GRAY", "CMYK", "YCBCR", "YUV", "UYVY", "PAL", "R", "G", "B"];
+function resizeImage(image, mod, r, upperFmt) {
+    const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    const fit = String(r.fit || "inside").toLowerCase();
+    if (fit === "inside") { image.resize(w, h); return; }
+    const g = new mod.MagickGeometry(w, h);
+    if (fit === "fill") g.ignoreAspectRatio = true;
+    else if (fit === "cover") g.fillArea = true;
+    else if (fit !== "contain") throw new Error("image-forge: resize.fit is inside, fill, contain or cover, not '" + r.fit + "'");
+    image.resize(g);
+    if (fit === "fill" || (image.width === w && image.height === h)) return;
+    // contain: the margins (white in a format without transparency, unless a background is given); cover: what sticks
+    // out. The picture stays in the middle.
+    const bg = fit !== "contain" ? mod.MagickColors.Transparent : r.background ? new mod.MagickColor(String(r.background))
+        : NO_ALPHA_FORMATS.indexOf(upperFmt) >= 0 ? mod.MagickColors.White : mod.MagickColors.Transparent;
+    if (fit === "contain") image.alpha(mod.AlphaAction.Set);
+    image.extent(new mod.MagickGeometry(w, h), mod.Gravity.Center, bg);
+    image.resetPage();
+}
+
 /* ===== core primitive: bytes-in, bytes-out through any writable format =====
    The one entry point every consumer (chart-maker/logo-maker/image-converter)
    calls for EVERY format, including pdf/svg - callers never need to know
    those two don't go through magick-wasm's own raster writer, image-forge
    routes internally to toPDF()/toSVG() for them instead (see NATIVE_ONLY_
    FORMATS/isNativeOnly above for why).
-   opts.resize: {width, height} - IMagickImage.resize() before writing.
+   opts.resize: {width, height, fit, background} - the size before writing.
+     fit "inside" (the default): the proportions kept, at most width x height;
+     "fill": exactly width x height, the picture stretched to it;
+     "contain": exactly width x height, the whole picture fitted in and
+     centred, the rest `background` (a CSS color; transparent by default);
+     "cover": exactly width x height, filled, what sticks out cut off evenly.
    opts.effects: [{type:'rotate'|'blur'|'sharpen'|'modulate', ...}] - see
    applyEffects() above for the confirmed set; anything else via opts.configure.
    opts.quality: 1-100 (maps to IMagickImage.quality).
@@ -301,6 +353,26 @@ function applyEffects(image, mod, effects) {
    to toPDF(); if omitted and input is a canvas, its own width/height are
    used (see below). opts.format/opts.quality (format 'PDF' only): forwarded
    to toPDF() as the image format wrapped inside the page ("PNG"|"JPEG"). */
+/* encode() helpers: the largest side a format holds; formats written through another name of the same format
+   (J2C and JPC are JPEG 2000 codestreams, as J2K: written as they are, the engine wraps them in a JP2 file) */
+const MAX_SIDE = { ICO: 256, ICON: 256, CUR: 256, RGF: 255 };
+/* page formats the engine writes: the page is the picture at 96 px per inch, as toPDF() makes it (1 px = 0.75 pt);
+   left to the engine it would be 72 (1 px = 1 pt, a third larger) */
+const PAGE_FORMATS = ["EPDF", "PDFA", "AI", "PS", "PS2", "PS3", "EPS", "EPS2", "EPS3", "EPSF", "EPSI", "EPI", "EPT", "EPT2", "EPT3"];
+const WRITE_AS = { J2C: "J2K", JPC: "J2K" };
+/* The engine writes CUR with an icon's header (type 1): a cursor's is type 2, and each picture's entry holds its hotspot
+   (here the top left corner) where an icon's holds planes and bit count. */
+function asCursor(b) {
+    if (b.length < 6 || b[0] || b[1] || b[2] !== 1 || b[3]) return b;
+    b[2] = 2;
+    const n = b[4] | (b[5] << 8);
+    for (let i = 0, o = 6; i < n && o + 16 <= b.length; i++, o += 16) b[o + 4] = b[o + 5] = b[o + 6] = b[o + 7] = 0;
+    return b;
+}
+async function gzip(bytes) {
+    if (typeof CompressionStream !== "function") throw new Error("image-forge: this browser cannot compress SVGZ (no CompressionStream)");
+    return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+}
 async function encode(input, format, opts) {
     opts = opts || {};
     const upperFmt = String(format).toUpperCase();
@@ -328,17 +400,28 @@ async function encode(input, format, opts) {
         try {
             mod.ImageMagick.read(inBytes, function (image) {
                 try {
-                    if (opts.resize) image.resize(opts.resize.width, opts.resize.height);
-                    /* ICO holds at most 256x256 px per image: ImageMagick refuses anything larger
-                       (WidthOrHeightExceedsLimit), so fit it in, keeping the aspect ratio. */
-                    if (upperFmt === "ICO" && (image.width > 256 || image.height > 256)) {
-                        const k = 256 / Math.max(image.width, image.height);
+                    if (opts.resize) resizeImage(image, mod, opts.resize, upperFmt);
+                    /* ICO / CUR hold at most 256x256 px per picture (RGF 255x255): ImageMagick refuses anything larger
+                       (WidthOrHeightExceedsLimit) or writes a broken header, so fit it in, keeping the aspect ratio. */
+                    const most = MAX_SIDE[upperFmt];
+                    if (most && (image.width > most || image.height > most)) {
+                        const k = most / Math.max(image.width, image.height);
                         image.resize(Math.max(1, Math.round(image.width * k)), Math.max(1, Math.round(image.height * k)));
                     }
                     applyEffects(image, mod, opts.effects);
+                    if (NO_ALPHA_FORMATS.indexOf(upperFmt) >= 0 && image.hasAlpha) {
+                        // the format keeps no transparency: see-through pixels would come out black (their hidden color)
+                        image.backgroundColor = opts.resize && opts.resize.background ? new mod.MagickColor(String(opts.resize.background)) : mod.MagickColors.White;
+                        image.alpha(mod.AlphaAction.Remove);
+                    }
                     if (opts.quality != null) image.quality = opts.quality;
+                    if (PAGE_FORMATS.indexOf(upperFmt) >= 0) image.density = new mod.Density(96, 96, mod.DensityUnit.PixelsPerInch);
                     if (typeof opts.configure === "function") opts.configure(image, mod);
-                    image.write(upperFmt, function (data) { resolve(new Uint8Array(data)); });
+                    image.write(WRITE_AS[upperFmt] || upperFmt, function (data) {
+                        const out = new Uint8Array(data);
+                        // written to memory the engine leaves SVGZ uncompressed: it is gzip by definition
+                        if (upperFmt === "SVGZ") gzip(out).then(resolve, reject); else resolve(upperFmt === "CUR" ? asCursor(out) : out);
+                    });
                 } catch (e) { reject(e); }
             });
         } catch (e) { reject(e); }
@@ -355,12 +438,20 @@ async function encode(input, format, opts) {
    "image/ico" -> "cur" and "image/x-icon" -> "ico" - so a Blob typed
    "image/ico" and saved as "logo.ico" comes back as "logo.ico.cur".
    "image/x-icon" is the type that table ties to ".ico". */
+const MIME_OF = {
+    SVG: "image/svg+xml", SVGZ: "image/svg+xml", MSVG: "image/svg+xml", PDF: "application/pdf", EPDF: "application/pdf",
+    PDFA: "application/pdf", AI: "application/pdf", ICO: "image/x-icon", ICON: "image/x-icon",
+    JPEG: "image/jpeg", JPG: "image/jpeg", JPE: "image/jpeg", PJPEG: "image/jpeg", BMP2: "image/bmp", BMP3: "image/bmp",
+    PNG8: "image/png", PNG24: "image/png", PNG32: "image/png", PNG48: "image/png", PNG64: "image/png", PNG00: "image/png",
+    GIF87: "image/gif", TIF: "image/tiff", PTIF: "image/tiff", TIFF64: "image/tiff",
+    PS: "application/postscript", PS2: "application/postscript", PS3: "application/postscript", EPS: "application/postscript",
+    EPS2: "application/postscript", EPS3: "application/postscript", EPSF: "application/postscript", EPSI: "application/postscript",
+    EPI: "application/postscript", EPT: "application/postscript", EPT2: "application/postscript", EPT3: "application/postscript",
+    TXT: "text/plain", FTXT: "text/plain"
+};
 function mimeFor(format) {
     const upperFmt = String(format).toUpperCase();
-    if (upperFmt === "SVG") return "image/svg+xml";
-    if (upperFmt === "PDF") return "application/pdf";
-    if (upperFmt === "ICO") return "image/x-icon";
-    return "image/" + upperFmt.toLowerCase();
+    return MIME_OF[upperFmt] || "image/" + upperFmt.toLowerCase();
 }
 
 /* Full export pipeline: encode() + trigger a browser download under a given
@@ -1002,13 +1093,19 @@ async function openImageFile(file) {
     if (isSvg(file)) return readAsDataUrl(file);
     return decodeImage(file);
 }
+/* A file name never ends in two formats: "photo.png.webp" (a name typed with its old extension, or a file's own name
+   with the new format added) is saved as "photo.webp". */
+const MEDIA_EXT = "png|apng|jpe?g|jfif|jpe|webp|avif|gif|bmp|tiff?|ico|cur|svgz?|jxl|heic|heif|pdf|eps|psd|ppm|pgm|pbm|pnm|tga|dds|exr|hdr|qoi"
+    + "|mp4|m4v|webm|mov|mkv|avi|ogv|mp3|wav|ogg|oga|opus|m4a|aac|flac";
+const DOUBLE_EXT = new RegExp("\\.(?:" + MEDIA_EXT + ")(\\.(?:" + MEDIA_EXT + "))$", "i");
+function oneExtension(name) { return String(name).replace(DOUBLE_EXT, "$1"); }
 /* Saves a file in the browser (a download) under the name: the one place of the site that does it. data: a Blob,
    bytes / text with their type, or a ready data: / blob: URL (saved as it is). Returns the Blob (null for a URL). */
 function saveFile(data, filename, type) {
     const isUrl = typeof data === "string" && /^(data|blob):/i.test(data);
     const blob = isUrl ? null : data instanceof Blob ? data : new Blob([data], { type: type || "application/octet-stream" });
     const url = isUrl ? data : URL.createObjectURL(blob), a = document.createElement("a");
-    a.href = url; a.download = filename || "download"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+    a.href = url; a.download = oneExtension(filename || "download"); a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
     if (!isUrl) setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
     return blob;
 }

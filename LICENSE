@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-Scope: this license covers the code and texts of OpenLibsDev itself (src/, components/,
-tools/, locales/, index.html and the other files outside libs/ and sources/).
-
-Not covered: the libraries in libs/ and the source archives in sources/. Each library keeps
-its own license; its folder holds the license files and SOURCE.txt. The list of all of them:
-licenses.html.

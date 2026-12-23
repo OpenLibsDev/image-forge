@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Immagine di origine",
+   "Nella scheda 1 scegli da dove arriva l'immagine: File (qualsiasi formato letto da ImageMagick) o Sfondo (un'immagine creata da te, vedi sotto)."
+  ],
+  [
+   "Sfondo",
+   "Nella scheda 1, Sfondo crea l’immagine stessa: un colore, un gradiente (lineare, radiale, conico o a maglia), un motivo o un’immagine, a livelli: ogni livello si può mostrare o nascondere, spostare su o giù ed eliminare, e «Aggiungi livello» ne mette uno nuovo in cima. Imposta larghezza e altezza in pixel o scegli una dimensione pronta (Full HD, quadrato, scheda social, storia, A4). Dopo ogni modifica lo sfondo viene ricreato subito e diventa la sorgente per elaborazione e salvataggio. Oltre ai motivi disegnati ci sono i motivi di ImageMagick e il plasma («Altra variante» crea un nuovo plasma con gli stessi colori); «Trasparente» lascia lo sfondo vuoto."
+  ],
+  [
+   "Elaborazione",
+   "Nella scheda 2 ridimensiona l’immagine (il pulsante a catena mantiene le proporzioni; senza, il file ha esattamente le dimensioni scritte e l’immagine viene adattata, ritagliata o allungata, a scelta), ruotala, sfocala, rendila più nitida e cambia luminosità, saturazione e tonalità. L’anteprima mostra l’immagine prima e dopo."
+  ],
+  [
+   "Salvataggio",
+   "Scegli uno dei 189 formati di uscita, la qualità, il numero di colori e la scala per l’SVG (veri tracciati vettoriali) o il tipo di immagine dentro un PDF, inserisci un nome di file e premi «Scarica»."
+  ],
+  [
+   "Colori",
+   "Ogni campo colore accetta un colore dal pulsante o un nome di colore di ImageMagick; nell'elenco compare prima il nome nella tua lingua e sotto quello inglese."
+  ],
+  [
+   "Annulla, registro e progetti",
+   "Annulla e Ripeti ripristinano le impostazioni; il Registro elenca azioni ed errori. Esporta salva l’immagine o il progetto con la sua immagine di origine, Importa carica un progetto; il lavoro non salvato si può recuperare dalla finestra Importa."
+  ]
+ ]
+}

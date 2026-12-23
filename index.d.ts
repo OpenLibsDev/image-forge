@@ -1,5 +1,6 @@
-// Type definitions for @openlibsdev/image-forge 1.0.1
-// Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/image-forge/
+// Type definitions for @openlibsdev/image-forge 1.1.0: the library (src/image-forge.js).
+// Made from the library's own exports. Documentation: https://openlibs.dev/en/lib/image-forge/
+
 /** Encode to 100+ formats, decode HEIC, TIFF, PSD and others, generate backgrounds, patterns and gradients, make PDF and SVG. The engine loads on the first call. */
 declare const ImageForge: {
   /** Backgrounds as data (transparent, color, gradient, pattern — including ImageMagick's tile patterns and plasma — picture, layers): normalize, paint on a canvas, as SVG and CSS. */

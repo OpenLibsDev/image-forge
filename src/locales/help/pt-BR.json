@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Imagem de origem",
+   "No cartão 1 escolha de onde vem a imagem: Arquivo (qualquer formato que o ImageMagick leia) ou Fundo (uma imagem que você mesmo cria, veja abaixo)."
+  ],
+  [
+   "Fundo",
+   "No cartão 1, Fundo cria a própria imagem: uma cor, um gradiente (linear, radial, cônico ou em malha), um padrão ou uma imagem, em camadas — cada camada pode ser mostrada ou ocultada, movida para cima ou para baixo e removida, e “Adicionar camada” coloca uma nova por cima. Defina a largura e a altura em pixels ou escolha um tamanho pronto (Full HD, quadrado, cartão de rede social, story, A4). Após cada mudança o fundo é refeito na hora e passa a ser a origem do processamento e do salvamento. Além dos padrões desenhados há padrões do ImageMagick e plasma («Outra variante» gera um novo plasma nas mesmas cores); «Transparente» deixa o fundo vazio."
+  ],
+  [
+   "Processamento",
+   "No cartão 2 redimensione a imagem (o botão de corrente mantém as proporções; sem ele, o arquivo fica exatamente com o tamanho digitado e a imagem é encaixada, cortada ou esticada, como você escolher), rode-a, desfoque-a, aumente a nitidez e mude o brilho, a saturação e o tom. A visualização mostra a imagem antes e depois."
+  ],
+  [
+   "Salvar",
+   "Escolha um dos 189 formatos de saída, a qualidade, o número de cores e a escala para SVG (verdadeiros traçados vetoriais) ou o tipo de imagem dentro de um PDF, digite um nome de arquivo e pressione “Baixar”."
+  ],
+  [
+   "Cores",
+   "Cada campo de cor aceita uma cor pelo botão ou um nome de cor do ImageMagick; na lista aparece primeiro o nome no seu idioma e embaixo o inglês."
+  ],
+  [
+   "Desfazer, diário e projetos",
+   "Desfazer e Refazer revertem as configurações; o Registro lista ações e erros. Exportar salva a imagem ou o projeto com sua imagem de origem e Importar carrega um projeto; o trabalho não salvo pode ser restaurado na janela Importar."
+  ]
+ ]
+}

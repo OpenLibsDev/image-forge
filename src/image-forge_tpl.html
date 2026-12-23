@@ -1,0 +1,101 @@
+<!--
+  image-forge_tpl.html — the template of the image processor: its blocks in App-Kit's frame
+  (app-kit/app-kit_tpl.html: the title bar, toolbar, heading, the "Settings" and "Result" cards, the windows).
+  image-forge_ui.js puts it into the page; on the site the server renders the same markup (_inc/tpl.php).
+  Texts: data-i18n keys of locales/<lang>.json. A block of the same name in the page (image-forge.html) replaces the block here.
+-->
+
+<!-- shown when the image engine cannot start -->
+<template data-block="above">
+  <div id="loadError" class="alert alert-danger d-none" role="alert"></div>
+</template>
+
+<!-- busy while the picture is processed -->
+<template data-block="result-actions">
+  <span id="ifBusy" class="spinner-border spinner-border-sm text-secondary d-none" role="status"></span>
+</template>
+
+<template data-block="result">
+  <div class="small text-secondary mb-1" data-i18n="before">Before</div>
+  <div class="if-stage border rounded mb-1 d-flex align-items-center justify-content-center">
+    <img id="ifSrcImg" class="if-img d-none" alt="">
+    <span id="ifSrcEmpty" class="text-secondary small p-3 text-center" data-i18n="noSource">Open, generate or load an image</span>
+  </div>
+  <div id="ifSrcInfo" class="small text-secondary mb-3"></div>
+
+  <div class="small text-secondary mb-1" data-i18n="after">After processing</div>
+  <div class="if-stage border rounded mb-1 d-flex align-items-center justify-content-center">
+    <img id="ifOutImg" class="if-img d-none" alt="">
+    <span id="ifOutEmpty" class="text-secondary small p-3 text-center" data-i18n="noResult">The result appears here</span>
+  </div>
+  <div id="ifOutInfo" class="small text-secondary"></div>
+
+</template>
+
+<template data-block="result-foot">
+  <div class="card-footer small text-secondary" id="ifEngine"></div>
+</template>
+
+<template data-block="settings">
+  <details class="ol-sec" open>
+    <summary><span data-i18n="srcTitle">1. Source image</span></summary>
+    <div class="ol-sec-body">
+      <div class="btn-group w-100 mb-3" role="group">
+        <input type="radio" class="btn-check" name="ifSrcMode" id="ifModeFile" value="file" autocomplete="off" checked>
+        <label class="btn btn-outline-primary" for="ifModeFile"><i class="bi bi-image me-1"></i><span data-i18n="modeFile">File</span></label>
+        <input type="radio" class="btn-check" name="ifSrcMode" id="ifModeBg" value="bg" autocomplete="off">
+        <label class="btn btn-outline-primary" for="ifModeBg"><i class="bi bi-paint-bucket me-1"></i><span data-i18n="modeBg">Background</span></label>
+      </div>
+
+
+      <div id="ifPaneFile">
+        <label class="form-label" for="ifFile" data-i18n="fileLabel">Open an image</label>
+        <input id="ifFile" type="file" class="form-control">
+        <div class="form-text" data-i18n="fileHint">Any format ImageMagick reads: PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, PSD, HEIC, DDS, EXR, TGA and more.</div>
+      </div>
+
+
+      <div id="ifPaneBg" class="d-none">
+        <div id="ifBgSrcBlock" class="mb-3"></div>
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label class="form-label" for="ifBgW" data-i18n="width">Width, px</label>
+            <input id="ifBgW" type="number" class="form-control" min="16" max="8000" value="1200">
+          </div>
+          <div class="col-6">
+            <label class="form-label" for="ifBgH" data-i18n="height">Height, px</label>
+            <input id="ifBgH" type="number" class="form-control" min="16" max="8000" value="630">
+          </div>
+        </div>
+        <label class="form-label" for="ifBgSize" data-i18n="bg.preset">Ready sizes</label>
+        <select id="ifBgSize" class="form-select">
+          <option value=""></option>
+          <option value="hd">Full HD · 1920 × 1080</option>
+          <option value="square" data-size-label="bg.sz.square">1080 × 1080</option>
+          <option value="social" data-size-label="bg.sz.social">1200 × 630</option>
+          <option value="story" data-size-label="bg.sz.story">1080 × 1920</option>
+          <option value="a4">A4 · 2480 × 3508</option>
+        </select>
+      </div>
+
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><span data-i18n="procTitle">2. Processing and output</span></summary>
+    <div class="ol-sec-body">
+
+      <div id="ifSaveBlock"></div>
+
+    </div>
+  </details>
+</template>
+
+<template data-block="export-body">
+  <p class="text-secondary small" data-i18n="exportDesc">Download the processed image in the chosen format, or save the project (settings and source image) to continue later.</p>
+  <div class="d-grid gap-2">
+    <button type="button" class="btn btn-success" id="exportResultBtn" data-bs-dismiss="modal"><i class="bi bi-download me-1"></i><span data-i18n="exportResult">Download the image</span></button>
+    <button type="button" class="btn btn-primary" id="exportSaveBtn" data-bs-dismiss="modal"><i class="bi bi-save me-1"></i><span data-i18n="exportSave">Save project (.json)</span></button>
+  </div>
+
+</template>

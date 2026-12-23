@@ -1,0 +1,28 @@
+{
+ "sections": [
+  [
+   "Kaynak görüntü",
+   "Kart 1'de görüntünün nereden geleceğini seçin: Dosya (ImageMagick'in okuduğu her biçim) veya Arka plan (kendi oluşturduğunuz bir resim, aşağıya bakın)."
+  ],
+  [
+   "Arka plan",
+   "Kart 1'de Arka plan resmin kendisini oluşturur: bir renk, bir degrade (doğrusal, dairesel, konik veya ağ), bir desen veya bir resim, katmanlar hâlinde — her katman gösterilip gizlenebilir, yukarı veya aşağı taşınabilir ve silinebilir; “Katman ekle” en üste yenisini koyar. Genişliği ve yüksekliği piksel olarak girin ya da hazır bir boyut seçin (Full HD, kare, sosyal medya kartı, hikâye, A4). Her değişiklikten sonra arka plan hemen yeniden oluşturulur ve işleme ile kaydetmenin kaynağı olur. Çizilmiş desenlerin yanında ImageMagick desenleri ve plazma da vardır («Başka bir çeşit» aynı renklerde yeni bir plazma verir); «Saydam» arka planı boş bırakır."
+  ],
+  [
+   "İşleme",
+   "2. kartta görüntüyü yeniden boyutlandırın (zincir düğmesi oranı korur; o olmadan dosya tam yazılan boyutta olur ve görüntü seçiminize göre sığdırılır, kırpılır ya da uzatılır), döndürün, bulanıklaştırın, keskinleştirin ve parlaklığı, doygunluğu ve tonu değiştirin. Önizleme görüntünün öncesini ve sonrasını gösterir."
+  ],
+  [
+   "Kaydetme",
+   "189 çıktı biçiminden birini, kaliteyi, SVG için renk sayısını ve ölçeği (gerçek vektör yolları) veya PDF içindeki görüntü türünü seçin, bir dosya adı girin ve «İndir»e basın."
+  ],
+  [
+   "Renkler",
+   "Her renk alanı düğmeden bir renk veya bir ImageMagick renk adı kabul eder; listede önce sizin dilinizdeki ad, altında İngilizcesi yer alır."
+  ],
+  [
+   "Geri alma, günlük ve projeler",
+   "Geri al ve Yinele ayarları geri alır; Günlük işlemleri ve hataları gösterir. Dışa aktar görüntüyü veya projeyi kaynak görüntüsüyle birlikte kaydeder, İçe aktar bir proje yükler; kaydedilmemiş iş İçe aktar penceresinden geri yüklenebilir."
+  ]
+ ]
+}
