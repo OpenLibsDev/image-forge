@@ -375,6 +375,14 @@ function init(options) {
  *   offers no "Transparent". Files are saved by ImageForge.saveFile — the one place the site saves files.
  * ============================================================================================================ */
 const BackForge = ImageForge.Background;
+/* The swatches of the ready backgrounds that ImageMagick draws, as the engine itself drew them (a plasma: a 64-pixel copy):
+   with them, a page that offers the backgrounds neither loads the engine (13.6 MB) nor reads pictures back from a canvas
+   (what browsers count as fingerprinting) when it opens. Made by _inc/tools/magick_swatches.cjs; again after a change of
+   such a preset (image-forge.js, PRESETS). */
+const MAGICK_SWATCHES = {
+    bricks: "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATklEQVR4AexSqREAIAzLdRcUiv13AAMGhgEikCCIbe9iml6fNDaFyLVPgxjeANA1KG3gF3ygpRhwAwtu3MnrJ3CKAt9gG+nlAYr74sktAAAA///4Ew4AAAAABklEQVQDALZFkdFhpGwaAAAAAElFTkSuQmCC\") 0 0 / 48px 48px repeat",
+    plasma: "url(\"data:image/webp;base64,UklGRsgFAABXRUJQVlA4WAoAAAAgAAAAPwAAPwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg2gMAAPAVAJ0BKkAAQAA+RRiKQ6KhoRr8XmQoBES2AE6ZQjwn0v8h/YEqX9V1y4jUI/887zLzZebR6Xv71vuu9N2aLu8xLszLh9pqfaHoBBwIf6xrNXD0J71f2PDyhyb3EtfYGZykhUyrEvqj6LqtRHD7cc3KqVCyMzTAgqJnvg3vrs5ynj1r7Y2BMKeJEDL56Bh0s+LRgKfymIxZhN0EjMbeT+8i4antk6+RecdPewj3kZgpEzxck05+gAAA/uw4FL1tORnMMIP/UEx17eW8k4QFfeGxFBGabdMv3/55htm68dfJXqfqyJFSFnUcIV5UFWs41GAEBnFduCrPxVo4nnfGBYRwQ31kbF6Q3hYUp/92V7DO20VAwnurmtJKPMIdlhz5ik1eh25eM3lSLNGJZ7FDq398OMhxrc4+/7JZ6spcxxRyAqWiysUxRGqaxCxwbxJCqUSzWuSErpw4icWZL0hSZ+mCQDexBUPgDBG61UvHa1Jnz2yR3OXWz5v7hnbKvNelSXXO80xcCegqk0q2S73ZgJFsc6LA5N+g9IaGc4cA1CJgtYNi4Y3sCbtR3yH91aDH3wtD3Yy3yEtvc3ZMm9qxXB9gFj8q1KN2oFnlkoYCvsy/OqaWKFLdAac8w/9G+01acNBBPatqlqU6z9yXh/NnH0H9Qu0Crrw/5E5IZflOcWHQkrsbo7SUPn11Fr8DsxzL2LYrkFgwCS9qNTdnDAE6nyXJk6WykSuKsWC1lmsaVgC1FX3vjwllRia40ZcqGwf3+7E+X2clLazkuuAdgA/N346CtOoBlpF4teKJ7nNk9I2ADOek03QWf4l0D0q4F2w1JKZpEZqulYN/5Hxd6VIa0/7Jfzr627bzGaLdM+mnhIqHXS/4jSgut+LEqd7IT6N+LUmBeBn+mHE48BEgqQL1xp8nFZ7JCfBQ65crYvBnpfGL4L5mDAq9QByW2Ln0mdDTJSx0sp7NyMj3ZE6VWKOWh9myokVnRZwM9vzHhCAEq5pEkMWvFUt/ZdoPKbcRHcrNTjeqcxYu0LV++BKlu2taH7hMfVLNRVnY/TcTAYEJ3COOpleEWMI5uqG0by5VXYvGpa0PwN6iUn+iEtupqBmoiiPNpBGca9R3Yg8XjUF5vj645SoyrB41fTAfAxJcWnK87DnKJLhfOPjSydrueyVR9tkN3ZPOnbKKBzwwjhc905IVoXZBCzxsLYEyOJzlZwRm6NGx9Zk+z0El16oBFQyS/F5yZJo3eKKaucBIZA+QB4N+3kFQIuFU/W6XLN9C5ax9Ye3JmPmPeDDNPGZ4wEJLz7PMcC9LJthykAAA\") center / 100% 100% no-repeat"
+};
 const HERE = new URL("./", import.meta.url);
 const blockCache = {};
 function loadTexts(lang) {
@@ -518,8 +526,13 @@ async function mountBackground(container, opts) {
             const b = tpl.content.firstElementChild.cloneNode(true); b.dataset.bfPreset = n;   // the template's swatch
             setState(b, pr.type === "transparent" ? "clear" : "paint");
             if (pr.type !== "transparent") b.style.setProperty("--bf-swatch", BackForge.toCSS(pr));
-            // an ImageMagick pattern or plasma is drawn by the engine: the swatch shows it once it is made
-            if (pr.type === "pattern" && BackForge.isMagickPattern(pr.pattern.name)) BackForge.ready(pr).then(function () { b.style.setProperty("--bf-swatch", BackForge.toCSS(pr)); }, function () {});
+            // an ImageMagick pattern or plasma: its swatch is a picture the engine made once (MAGICK_SWATCHES), so that
+            // the page neither loads the engine nor reads pictures back from a canvas when it opens; one without such a
+            // picture is drawn by the engine when it is made
+            if (pr.type === "pattern" && BackForge.isMagickPattern(pr.pattern.name)) {
+                if (MAGICK_SWATCHES[n]) b.style.setProperty("--bf-swatch", MAGICK_SWATCHES[n]);
+                else BackForge.ready(pr).then(function () { b.style.setProperty("--bf-swatch", BackForge.toCSS(pr)); }, function () {});
+            }
             b.title = t("pre." + n); b.setAttribute("aria-label", t("pre." + n));
             b.addEventListener("click", function () { Object.assign(bg, BackForge.preset(n), { opacity: bg.opacity }); write(); emit(true); });
             box.appendChild(b);
