@@ -38,7 +38,7 @@
 
   <div class="mb-3">
     <label class="form-label d-flex justify-content-between" for="ifRotate">
-      <span data-i18n="rotate"></span><span><output id="ifRotateOut">0</output>°</span>
+      <span data-i18n="rotate"></span><span dir="ltr"><output id="ifRotateOut">0</output>°</span>
     </label>
     <input id="ifRotate" type="range" class="form-range" min="-180" max="180" step="1" value="0">
   </div>
@@ -167,12 +167,12 @@
         <select class="form-select form-select-sm" id="{p}kind" data-bf-key="gradient.kind"><option value="linear" data-bf="linear"></option><option value="radial" data-bf="radial"></option><option value="conic" data-bf="conic"></option><option value="mesh" data-bf="mesh"></option></select>
       </div>
       <div class="col-12 col-sm-6" data-bf-angle>
-        <label class="form-label small mb-1 d-flex justify-content-between" for="{p}angle"><span data-bf="angle"></span><span><output data-bf-out="gradient.angle">135</output>°</span></label>
+        <label class="form-label small mb-1 d-flex justify-content-between" for="{p}angle"><span data-bf="angle"></span><span dir="ltr"><output data-bf-out="gradient.angle">135</output>°</span></label>
         <input type="range" class="form-range" id="{p}angle" min="0" max="360" step="1" value="135" data-bf-key="gradient.angle">
       </div>
     </div>
     <div class="small mb-1" data-bf="colors"></div>
-    <div class="d-flex flex-column gap-2" data-bf-stops></div>
+    <div class="d-flex flex-column gap-3" data-bf-stops></div>
     <button type="button" class="btn btn-sm btn-outline-secondary mt-2 d-inline-flex align-items-center gap-1" data-bf-add><i class="bi bi-plus-lg" aria-hidden="true"></i><span data-bf="addColor"></span></button>
   </div>
 
@@ -237,11 +237,20 @@
       </div>
     </li>
   </template>
+  <!-- one color of a gradient: the color and its remove button, then where it stands in the gradient: a slider whose
+       track is the gradient itself and whose knob is this color, with its words and its share in % (hidden for a mesh,
+       whose colors sit at the corners and the middle) -->
   <template data-bf-stop-tpl>
-    <div class="d-flex align-items-center gap-2">
-      <input type="color" class="form-control form-control-color" data-bf-stop-color>
-      <input type="range" class="form-range" min="0" max="100" step="1" data-bf-stop-at>
-      <button type="button" class="btn btn-sm btn-outline-danger flex-shrink-0" data-bf-stop-del><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    <div class="bf-stop">
+      <div class="d-flex align-items-center gap-2">
+        <input type="color" class="form-control form-control-color" data-bf-stop-color>
+        <button type="button" class="btn btn-sm btn-outline-danger flex-shrink-0" data-bf-stop-del><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </div>
+      <div class="d-flex align-items-center gap-2 mt-1" data-bf-stop-place>
+        <label class="small text-body-secondary flex-shrink-0 mb-0" data-bf-stop-word></label>
+        <input type="range" class="form-range bf-stop-at" min="0" max="100" step="1" data-bf-stop-at>
+        <output class="small text-body-secondary flex-shrink-0 bf-stop-out" data-bf-stop-out></output>
+      </div>
     </div>
   </template>
 </div>

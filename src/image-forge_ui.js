@@ -441,22 +441,53 @@ async function mountBackground(container, opts) {
         refill(sel, { patterns: BackForge.PATTERNS.map(function (n) { return { value: n, text: t("p." + n) }; }) });
         sel.value = v;
     }
+    /* the colors of the gradient: the rows stay while their number does, so that a slider or a color in use keeps its
+       focus when the app gives the background back after each change; a color added or removed builds them anew */
     function renderStops() {
-        const box = q("[data-bf-stops]"), tpl = q("[data-bf-stop-tpl]"); box.replaceChildren();
-        bg.gradient.stops.forEach(function (s, i) {
-            const row = tpl.content.firstElementChild.cloneNode(true);
-            const c = row.querySelector("[data-bf-stop-color]"), a = row.querySelector("[data-bf-stop-at]"), d = row.querySelector("[data-bf-stop-del]");
-            c.value = /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : "#000000"; c.id = p + "stop" + i; c.setAttribute("aria-label", t("colors") + " " + (i + 1));
-            a.value = Math.round(s.at * 100); a.setAttribute("aria-label", t("position") + " " + (i + 1));
-            d.disabled = bg.gradient.stops.length <= 2; d.title = t("removeColor"); d.setAttribute("aria-label", t("removeColor"));
-            c.addEventListener("input", function () { bg.gradient.stops[i].color = c.value; emit(false); });
-            c.addEventListener("change", function () { bg.gradient.stops[i].color = c.value; emit(true); });
-            a.addEventListener("input", function () { bg.gradient.stops[i].at = a.value / 100; emit(false); });
-            a.addEventListener("change", function () { bg.gradient.stops[i].at = a.value / 100; emit(true); });
-            d.addEventListener("click", function () { if (bg.gradient.stops.length > 2) { bg.gradient.stops.splice(i, 1); renderStops(); emit(true); } });
-            box.appendChild(row);
+        const box = q("[data-bf-stops]"), st = bg.gradient.stops;
+        if (box.children.length !== st.length) {
+            const tpl = q("[data-bf-stop-tpl]"); box.replaceChildren();
+            st.forEach(function (s, i) { box.appendChild(stopRow(tpl, i)); });
+        }
+        const mesh = bg.gradient.kind === "mesh";   // a mesh puts its colors at the corners and the middle: no places
+        Array.prototype.forEach.call(box.children, function (row, i) {
+            const s = st[i], c = row.querySelector("[data-bf-stop-color]"), a = row.querySelector("[data-bf-stop-at]"), d = row.querySelector("[data-bf-stop-del]");
+            // its words, its % and the line around the slider are the template's choice (a template may leave them out)
+            const word = row.querySelector("[data-bf-stop-word]"), out = row.querySelector("[data-bf-stop-out]"), place = row.querySelector("[data-bf-stop-place]") || a;
+            const hex = /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : "#000000", at = Math.round(s.at * 100);
+            if (c.value.toLowerCase() !== hex.toLowerCase()) c.value = hex;
+            c.id = p + "stop" + i; c.setAttribute("aria-label", t("colors") + " " + (i + 1));
+            if (+a.value !== at) a.value = at;
+            a.id = p + "stopat" + i; a.setAttribute("aria-label", t("position") + " " + (i + 1));
+            if (out) out.textContent = a.value + "%";
+            if (word) { word.textContent = t("position"); word.htmlFor = a.id; }
+            place.classList.toggle("d-none", mesh);
+            d.disabled = st.length <= 2; d.title = t("removeColor"); d.setAttribute("aria-label", t("removeColor"));
         });
-        q("[data-bf-add]").disabled = bg.gradient.stops.length >= 6;
+        paintStops();
+        q("[data-bf-add]").disabled = st.length >= 6;
+    }
+    /* one color's row from the template, wired to the i-th color of whatever background is being edited */
+    function stopRow(tpl, i) {
+        const row = tpl.content.firstElementChild.cloneNode(true);
+        const c = row.querySelector("[data-bf-stop-color]"), a = row.querySelector("[data-bf-stop-at]"), d = row.querySelector("[data-bf-stop-del]");
+        const out = row.querySelector("[data-bf-stop-out]");
+        const color = function (final) { bg.gradient.stops[i].color = c.value; paintStops(); emit(final); };
+        const place = function (final) { bg.gradient.stops[i].at = a.value / 100; if (out) out.textContent = a.value + "%"; paintStops(); emit(final); };
+        c.addEventListener("input", function () { color(false); });
+        c.addEventListener("change", function () { color(true); });
+        a.addEventListener("input", function () { place(false); });
+        a.addEventListener("change", function () { place(true); });
+        d.addEventListener("click", function () { if (bg.gradient.stops.length > 2) { bg.gradient.stops.splice(i, 1); renderStops(); emit(true); } });
+        return row;
+    }
+    /* the place sliders of the colors: the track is the gradient itself (start to end, as the slider runs: from the
+       right in a right-to-left page), the knob the color whose place it is */
+    function paintStops() {
+        const box = q("[data-bf-stops]"), st = bg.gradient.stops;
+        const parts = st.slice().sort(function (x, y) { return x.at - y.at; }).map(function (s) { return s.color + " " + Math.round(s.at * 100) + "%"; });
+        box.style.setProperty("--bf-track", "linear-gradient(" + (getComputedStyle(box).direction === "rtl" ? "to left" : "to right") + ", " + parts.join(", ") + ")");
+        box.querySelectorAll("[data-bf-stop-at]").forEach(function (a, i) { if (st[i]) a.style.setProperty("--bf-thumb", st[i].color); });
     }
     function layerName(l) {
         let s = t(l.type);
