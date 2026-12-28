@@ -13,33 +13,47 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
       - name: Publish to npm
+        id: npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           name=$(node -p "require('./package.json').name")
           v=$(node -p "require('./package.json').version")
-          if [ "$(npm view "$name@$v" version 2>/dev/null)" = "$v" ]; then echo "$name@$v is on npm"; exit 0; fi
-          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "::warning::No NPM_TOKEN secret: $name@$v is not published"; exit 0; fi
-          npm test
-          npm publish --provenance --access public
+          if [ "$(npm view "$name@$v" version 2>/dev/null)" = "$v" ]; then
+            echo "$name@$v is on npm"
+          elif [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::warning::No NPM_TOKEN secret: $name@$v is not published"
+            exit 0
+          else
+            npm test
+            # a version published a few minutes ago can still read as missing (the registry's cache): npm then refuses it
+            if ! npm publish --provenance --access public 2>&1 | tee publish.log; then
+              if ! grep -q -E 'previously published|cannot publish over' publish.log; then
+                echo "::error::npm publish failed: $(grep -E 'npm (error|ERR!)' publish.log | head -n 4 | tr '\n' ' ' | sed 's/%/%25/g')"
+                exit 1
+              fi
+            fi
+          fi
+          echo "on_npm=yes" >> "$GITHUB_OUTPUT"
       - name: Tag and GitHub release
+        if: steps.npm.outputs.on_npm == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           name=$(node -p "require('./package.json').name")
           v=$(node -p "require('./package.json').version")
           if gh release view "v$v" > /dev/null 2>&1; then echo "v$v already has its release"; exit 0; fi
-          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
-            [ "$(npm view "$name@$v" version 2>/dev/null)" = "$v" ] && break
-            [ $i = 12 ] && { echo "$name@$v is not on npm: no release"; exit 0; }
-            sleep 10
-          done
+          # the tag goes on the commit the version was published from (npm keeps it as gitHead), else on this one
+          sha=$(npm view "$name@$v" gitHead 2>/dev/null || true)
+          if [ -z "$sha" ] || ! git cat-file -e "$sha^{commit}" 2>/dev/null; then sha=$GITHUB_SHA; fi
           awk -v v="$v" '$0 == "## " v { f = 1; next } /^## / { if (f) exit } f' CHANGELOG.md > notes.md
           printf '\n```sh\nnpm install %s@%s\n```\n' "$name" "$v" >> notes.md
-          gh release create "v$v" --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md
+          gh release create "v$v" --target "$sha" --title "v$v" --notes-file notes.md
