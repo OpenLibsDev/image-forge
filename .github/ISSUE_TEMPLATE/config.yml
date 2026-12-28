@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation in 29 languages
+    url: https://openlibs.dev/en/lib/image-forge/
+    about: The API, examples and a sandbox
+  - name: The app on openlibs.dev
+    url: https://openlibs.dev/en/app/image-forge/
+    about: Try it in the browser

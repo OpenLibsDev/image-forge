@@ -1,5 +1,7 @@
 # Image forge
 
+[![npm](https://img.shields.io/npm/v/@openlibsdev/image-forge?label=npm&color=0d6efd)](https://www.npmjs.com/package/@openlibsdev/image-forge) [![CI](https://github.com/OpenLibsDev/image-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenLibsDev/image-forge/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-198754)](https://github.com/OpenLibsDev/image-forge/blob/main/LICENSE) [![Texts in 29 languages](https://img.shields.io/badge/texts-29_languages-6f42c1)](https://openlibs.dev/en/lib/image-forge/)
+
 **Encode to 100+ formats, decode HEIC, TIFF, PSD and others, generate backgrounds, patterns and gradients, make PDF and SVG. The engine loads on the first call.**
 
 [Live app](https://openlibs.dev/en/app/image-forge/) · [Documentation](https://openlibs.dev/en/lib/image-forge/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/image-forge) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
@@ -10,6 +12,8 @@
 - **the app** — `import { init } from "@openlibsdev/image-forge/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
 
 It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
+
+**Documentation in 29 languages:** [العربية](https://openlibs.dev/ar/lib/image-forge/) · [བོད་ཡིག](https://openlibs.dev/bo/lib/image-forge/) · [Català](https://openlibs.dev/ca/lib/image-forge/) · [Čeština](https://openlibs.dev/cs/lib/image-forge/) · [Deutsch](https://openlibs.dev/de/lib/image-forge/) · [English](https://openlibs.dev/en/lib/image-forge/) · [Español](https://openlibs.dev/es/lib/image-forge/) · [Euskara](https://openlibs.dev/eu/lib/image-forge/) · [فارسی](https://openlibs.dev/fa/lib/image-forge/) · [Français](https://openlibs.dev/fr/lib/image-forge/) · [עברית](https://openlibs.dev/he/lib/image-forge/) · [हिन्दी](https://openlibs.dev/hi/lib/image-forge/) · [Hrvatski](https://openlibs.dev/hr/lib/image-forge/) · [Magyar](https://openlibs.dev/hu/lib/image-forge/) · [Bahasa Indonesia](https://openlibs.dev/id/lib/image-forge/) · [Íslenska](https://openlibs.dev/is/lib/image-forge/) · [Italiano](https://openlibs.dev/it/lib/image-forge/) · [日本語](https://openlibs.dev/ja/lib/image-forge/) · [한국어](https://openlibs.dev/ko/lib/image-forge/) · [Polski](https://openlibs.dev/pl/lib/image-forge/) · [Português](https://openlibs.dev/pt/lib/image-forge/) · [Português (Brasil)](https://openlibs.dev/pt-BR/lib/image-forge/) · [Română](https://openlibs.dev/ro/lib/image-forge/) · [Русский](https://openlibs.dev/ru/lib/image-forge/) · [Shqip](https://openlibs.dev/sq/lib/image-forge/) · [Türkçe](https://openlibs.dev/tr/lib/image-forge/) · [Українська](https://openlibs.dev/uk/lib/image-forge/) · [简体中文](https://openlibs.dev/zh-Hans/lib/image-forge/) · [繁體中文](https://openlibs.dev/zh-Hant/lib/image-forge/)
 
 ## Install
 
@@ -90,6 +94,16 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `ImageForge.toSVG(imageData, opts)` — Traces ImageData into SVG.
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/image-forge/ · TypeScript types: `index.d.ts`.
+
+## React, Vue and Svelte
+
+Ready components, one file each: they draw when they mount, follow new props and clean up when they unmount.
+
+- React 18 and 19: [`examples/react/PatternBackground.jsx`](https://github.com/OpenLibsDev/image-forge/blob/main/examples/react/PatternBackground.jsx)
+- Vue 3 (`<script setup>`): [`examples/vue/PatternBackground.vue`](https://github.com/OpenLibsDev/image-forge/blob/main/examples/vue/PatternBackground.vue)
+- Svelte 5 (runes): [`examples/svelte/PatternBackground.svelte`](https://github.com/OpenLibsDev/image-forge/blob/main/examples/svelte/PatternBackground.svelte)
+
+Install the library with npm, and give the page the import map of the files it loads at run time (above). With server rendering (Next.js, Nuxt, SvelteKit), show the component only in the browser. On the [documentation page](https://openlibs.dev/en/lib/image-forge/#usage) each one opens as a ready Vite project on StackBlitz.
 
 ## The app
 
@@ -202,11 +216,15 @@ It loads the package's own files from `../src/` and the rest from jsDelivr.
 | [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
 | [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
 | [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
-| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [harfbuzzjs](https://harfbuzz.github.io/harfbuzzjs) | 1.6.4 | MIT |
 | [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
 | [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
 
 Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
+
+## Contributing
+
+Bug reports, ideas and better translations are welcome: see [CONTRIBUTING.md](https://github.com/OpenLibsDev/image-forge/blob/main/CONTRIBUTING.md). A security problem: please report it privately, as [SECURITY.md](https://github.com/OpenLibsDev/image-forge/blob/main/SECURITY.md) says.
 
 ## License
 

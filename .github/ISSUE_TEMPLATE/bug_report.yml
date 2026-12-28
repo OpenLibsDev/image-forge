@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for the report! The more exact it is, the sooner it is fixed.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version of @openlibsdev/image-forge, or "the app on openlibs.dev"
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 131 on Windows 11, Safari on an iPhone 15 …
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      placeholder: |
+        1. Open …
+        2. Click …
+  - type: textarea
+    id: journal
+    attributes:
+      label: Journal
+      description: In the app, open the Journal (in its toolbar), press Copy and paste it here
+      render: text

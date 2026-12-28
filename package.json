@@ -32,12 +32,20 @@
   },
   "keywords": [
     "openlibs",
-    "esm",
     "browser",
-    "bootstrap",
-    "i18n",
+    "esm",
+    "imagemagick",
+    "wasm",
     "image",
-    "forge"
+    "image-processing",
+    "image-converter",
+    "heic",
+    "tiff",
+    "psd",
+    "gradient",
+    "pattern",
+    "bootstrap",
+    "i18n"
   ],
   "license": "MIT",
   "author": {

@@ -8,7 +8,7 @@ const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 let problems = 0;
 const fail = (m) => { console.error("FAIL " + m); problems++; };
 const walk = (d) => readdirSync(d).flatMap((f) => statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]);
-const files = walk("src");
+const files = walk("src").concat(existsSync("demo") ? walk("demo") : []);
 
 for (const f of files.filter((f) => f.endsWith(".js"))) execFileSync(process.execPath, ["--check", f], { stdio: "inherit" });
 for (const e of Object.values(pkg.exports)) for (const f of typeof e === "string" ? [e] : Object.values(e)) if (!f.includes("*") && !existsSync(f)) fail("missing " + f);
