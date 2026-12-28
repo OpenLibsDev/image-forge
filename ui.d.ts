@@ -48,7 +48,40 @@ export interface App {
   refill<T extends Element>(holder: T, lists?: Record<string, unknown>): T;
   /** Puts an element in one of the states its template gives (data-ol-states). */
   state<T extends Element>(el: T, name: string): T;
+  /** Whether the browser can read texts aloud (it has speechSynthesis). */
+  canRead(): boolean;
+  /** Makes a button read texts aloud with the browser's voices (and the voice chosen in OpenLibs OS); a second press stops it. */
+  readAloud(button: HTMLElement, options: ReadOptions): Reader;
   [member: string]: any;
+}
+
+/** A piece of text to read aloud; the element, when there is one, is marked while it is read. */
+export interface ReadBlock { text: string; el?: Element | null; [field: string]: unknown }
+
+/** What app.readAloud() takes. */
+export interface ReadOptions {
+  /** The pieces to read, asked for at each press. */
+  blocks(): ReadBlock[];
+  /** Their language: a code ("de"), "auto" to tell it from the text; the page's language by default. */
+  lang?: () => string;
+  /** Where to start: the index of a piece, or a test of the pieces (the first that passes). */
+  from?: () => number | ((block: ReadBlock, index: number) => boolean);
+  /** A piece starts to be read (after it is marked). */
+  onBlock?: (block: ReadBlock, index: number) => void;
+  /** The reading ended or was stopped. */
+  onEnd?: () => void;
+  /** A message for the person (no voice for the language, the browser refused ...); "" clears it. */
+  message?: (text: string) => void;
+}
+
+/** What app.readAloud() returns. */
+export interface Reader {
+  stop(): void;
+  /** Goes on from another piece while reading; false when it is not reading or there is no such piece. */
+  seek(to: number | ((block: ReadBlock, index: number) => boolean)): boolean;
+  reading(): boolean;
+  /** The button's text now: "Read aloud" or "Stop reading". */
+  label(): string;
 }
 
 /** What init() takes. */
