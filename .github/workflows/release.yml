@@ -1,25 +1,45 @@
 name: Release
-# When main has a version of package.json that is on npm and has no GitHub release yet: its tag (vX.Y.Z) and its
-# release, with the notes of that version in CHANGELOG.md. Publish to npm first, then push main (or run this by hand).
+# On a push to main: the version of package.json goes to npm (with provenance) if it is not there yet, then gets its tag
+# (vX.Y.Z) and its GitHub release, with the notes of that version in CHANGELOG.md. Publishing needs the NPM_TOKEN secret
+# (of the repository or of the organization); without it the version is not published and gets no release.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
+  id-token: write
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Tag and release the version of package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          name=$(node -p "require('./package.json').name")
+          v=$(node -p "require('./package.json').version")
+          if [ "$(npm view "$name@$v" version 2>/dev/null)" = "$v" ]; then echo "$name@$v is on npm"; exit 0; fi
+          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "::warning::No NPM_TOKEN secret: $name@$v is not published"; exit 0; fi
+          npm test
+          npm publish --provenance --access public
+      - name: Tag and GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           name=$(node -p "require('./package.json').name")
           v=$(node -p "require('./package.json').version")
           if gh release view "v$v" > /dev/null 2>&1; then echo "v$v already has its release"; exit 0; fi
-          if [ "$(npm view "$name@$v" version 2>/dev/null)" != "$v" ]; then echo "$name@$v is not on npm yet"; exit 0; fi
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            [ "$(npm view "$name@$v" version 2>/dev/null)" = "$v" ] && break
+            [ $i = 12 ] && { echo "$name@$v is not on npm: no release"; exit 0; }
+            sleep 10
+          done
           awk -v v="$v" '$0 == "## " v { f = 1; next } /^## / { if (f) exit } f' CHANGELOG.md > notes.md
           printf '\n```sh\nnpm install %s@%s\n```\n' "$name" "$v" >> notes.md
           gh release create "v$v" --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md
