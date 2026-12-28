@@ -360,6 +360,10 @@ function init(options) {
  *                     set: (bg, final) => {},    // the block's "Background" then shows and changes it (one background,
  *                     types: [...], layers,      // the same in the settings and here), instead of a second one put under;
  *                     presets: false },          // a format without transparency (JPEG) gets the color shown put under
+ *       surface: () => "#212529",                // optional: the color the picture is seen on where it is transparent,
+ *                                                // when its own colors follow it (the page's light / dark theme): a format
+ *                                                // without transparency, and a PDF (seen on paper), gets it under the
+ *                                                // picture instead of white, so the file is the picture as it is seen
  *       hide: ["ico"],                           // optional: formats this app does not offer
  *       onChange: (state) => {}, onInput: (key, state) => {}, onSaved: ({ format, filename, size }) => {},
  *       log: (level, text) => {},
@@ -714,10 +718,12 @@ async function asInput(r) {   // canvas / Blob / bytes / data URL -> something e
 }
 
 async function mountSaveBlock(container, opts) {
-    const o = Object.assign({ render: null, naturalSize: null, vector: {}, name: "image", hide: [], background: null, onChange: null, onInput: null, onSaved: null, log: null, download: null }, opts || {});
+    const o = Object.assign({ render: null, naturalSize: null, vector: {}, name: "image", hide: [], background: null, surface: null, onChange: null, onInput: null, onSaved: null, log: null, download: null }, opts || {});
     // the app's own background (opts.background): the block's Background is that one, not a second one under the picture
     const appBg = o.background && typeof o.background.get === "function" ? o.background : null;
     function appBgNow() { try { return BackForge.normalize(appBg.get()); } catch (_) { return BackForge.normalize({ type: "transparent" }); } }
+    // the color the picture is seen on where it is transparent (opts.surface), or null: white then
+    function surfaceNow() { try { const c = typeof o.surface === "function" ? o.surface() : o.surface; return /^#[0-9a-f]{6}$/i.test(c) ? c : null; } catch (_) { return null; } }
     container.innerHTML = await blockMarkup("image-forge-save", container);
     const $ = function (id) { return container.querySelector("#" + id); };
     let state = Object.assign({}, DEFAULTS), tx = {}, langNow = null, all = [];
@@ -798,10 +804,16 @@ async function mountSaveBlock(container, opts) {
             // a format without transparency does not offer "Transparent": the block then shows a color; when the format allows
             // transparency again and the person has not chosen a background meanwhile, "Transparent" comes back.
             // With the app's own background the color shown is only put under this file: the app's background stays as it is.
-            const noAlpha = NO_ALPHA.indexOf(f) >= 0 || (f === "pdf" && !ownPdf && state.pdfImg === "JPEG");
+            // That color is the surface the picture is seen on (opts.surface: its colors read on it), else white; with a
+            // surface a PDF gets it too (a PDF is seen on paper, not on the page the picture was seen on).
+            const surface = surfaceNow();
+            const noAlpha = NO_ALPHA.indexOf(f) >= 0 || (f === "pdf" && !ownPdf && (state.pdfImg === "JPEG" || !!surface));
             const clear = appBg ? !BackForge.isOpaque(appBgNow()) : bg.type === "transparent";
             bgBlock.setAllowTransparent(!noAlpha);
-            if (noAlpha && clear && !bgAuto) { bg = bgBlock.get(); bgAuto = true; }
+            if (noAlpha && clear && !bgAuto) {
+                if (surface) bgBlock.set(BackForge.opaque(appBg ? appBgNow() : bg, surface));
+                bg = bgBlock.get(); bgAuto = true;
+            }
             else if (!noAlpha && bgAuto) { bg = appBg ? appBgNow() : BackForge.normalize({ type: "transparent" }); bgBlock.set(bg); bgAuto = false; }
         }
         $("ifFormatNote").textContent = ownSvg ? t("noteVectorOwn") : ownPdf ? t("notePdfOwn")
