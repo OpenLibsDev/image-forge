@@ -6,6 +6,13 @@
 
 [Live app](https://openlibs.dev/en/app/image-forge/) · [Documentation](https://openlibs.dev/en/lib/image-forge/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/image-forge) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
+<a href="https://openlibs.dev/en/app/image-forge/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenLibsDev/image-forge/main/.github/screenshots/dark.png">
+    <img src="https://raw.githubusercontent.com/OpenLibsDev/image-forge/main/.github/screenshots/light.png" alt="Image forge: the app" width="880">
+  </picture>
+</a>
+
 `@openlibsdev/image-forge` is the code of the free [Image forge](https://openlibs.dev/en/app/image-forge/) app on OpenLibs, in two parts:
 
 - **the library** — `import ImageForge from "@openlibsdev/image-forge"`: an ES module with no interface and no texts, for your own UI;
