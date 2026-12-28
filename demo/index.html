@@ -162,6 +162,9 @@
       document.dispatchEvent(new CustomEvent("app:lang", { detail: { code: select.value } }));
     });
 
+    /* "Offline": sw.js is App-Kit's worker (src/app-kit/offline-worker.js); with it the toolbar shows the Offline button */
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+
     init({ lang })
       .then((app) => { window.app = app; root.dataset.appReady = "1"; })
       .catch((err) => {

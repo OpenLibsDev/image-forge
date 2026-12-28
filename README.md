@@ -194,6 +194,18 @@ The app's markup is `src/image-forge_tpl.html`: blocks (`<template data-block="n
 
 Keep the `id` and `data-*` attributes the code uses; the classes and the layout are yours. The common styles are `src/shared/layout.css` of App-Kit (linked by the app when the page does not), its own are in `src/image-forge.css`.
 
+### Working offline
+
+The toolbar gets an **Offline** button: it keeps the app and everything it needs on the device, so the app opens and works without the network. It needs one file on your site, App-Kit's service worker: copy `src/app-kit/offline-worker.js` of `@openlibsdev/app-kit` next to your page as `sw.js` and register it there:
+
+```html
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+</script>
+```
+
+Without it there is no button, so a page never shows one that cannot work. The worker serves only the files the button kept (your site's files from the network first, so an update is never mixed with old code; the kept copy only without the network); every other request of your site goes to the network as before. The button's texts come in the 29 languages.
+
 ### Demo
 
 `demo/index.html` is a page with the app, a light / dark switch and a language menu. Serve the package folder and open it:
@@ -203,7 +215,7 @@ npx serve .
 # then http://localhost:3000/demo/
 ```
 
-It loads the package's own files from `../src/` and the rest from jsDelivr.
+It loads the package's own files from `../src/` and the rest from jsDelivr. Its `sw.js` is App-Kit's worker: the Offline button works there too.
 
 ## Dependencies
 
