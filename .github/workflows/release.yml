@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
   id-token: write
+defaults:
+  run:
+    shell: bash
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -47,8 +50,11 @@ jobs:
               exit 1
             fi
           fi
-          # the tag goes on the commit the version was published from (npm keeps it as gitHead), else on this one
-          if [ -z "$sha" ] || ! git cat-file -e "$sha^{commit}" 2>/dev/null; then sha=$GITHUB_SHA; fi
+          # the tag goes on the commit the version was published from (npm keeps it as gitHead), else on this one; also on
+          # this one if the workflows were different there: this run's token may not tag such a commit (no workflows permission)
+          if [ -z "$sha" ] || ! git cat-file -e "$sha^{commit}" 2>/dev/null || ! git diff --quiet "$sha" "$GITHUB_SHA" -- .github/workflows; then
+            sha=$GITHUB_SHA
+          fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "on_npm=yes" >> "$GITHUB_OUTPUT"
       - name: Tag and GitHub release
